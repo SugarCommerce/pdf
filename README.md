@@ -38,6 +38,7 @@ and sends the download; outside it, it still works.
 * Set every document in your brand's typeface from its `.ttf` files, with copy and search working on the page
 * Send a Factur-X / ZUGFeRD e-invoice — a PDF/A-3b a person reads, carrying the EN 16931 XML a buyer's system books — from the same figures as the page, refused rather than written when a validator would reject it
 * Write any document as PDF/A-3b for archiving, with files attached to it
+* Stamp a line — who a copy was sold to — on every page of a PDF somebody else made, by an incremental update that leaves every original byte where it was, and refuse an encrypted or damaged file rather than hand over a broken one
 
 ## Installation
 
@@ -588,6 +589,74 @@ run of text drawn, footers included, as a reader will extract it. Pass
 for a snapshot test; `Invoice::save( $path, [ 'CreationDate' => … ] )` passes it
 through.
 
+## Stamping an existing PDF
+
+A buyer's copy of an ebook with "Licensed to Pat Buyer · pat@example.com ·
+Order #1234" along the foot of every page:
+
+```php
+use SugarCommerce\Pdf\Stamping\{Position, Refused, Stamp, Stamper};
+use SugarCommerce\Pdf\Models\Color;
+
+try {
+	$result = Stamper::stamp(
+		$original,                       // a file on this server; never changed
+		$copy,                           // written, or replaced
+		new Stamp(
+			'Licensed to Pat Buyer · pat@example.com · Order #1234',
+			position: Position::BottomCenter, // or BottomLeft, BottomRight, TopLeft, TopCenter, TopRight
+			size: 8,                          // points; made smaller to fit, then cut short with …
+			margin: 18,                       // from the edges of the page as shown
+			color: Color::hex( '#6e6e6e' ),
+			opacity: 0.8,
+			subject: 'Licensed to Pat Buyer', // the document's /Subject, unless it has XMP
+		),
+		microtime( true ) + 10,           // give up after ten seconds; 0 for never
+	);
+
+	$result->pages; $result->font; $result->exact; // 212, 'Helvetica', true
+} catch ( Refused $refused ) {
+	$refused->reason; // encrypted, damaged, unsupported, too_large, too_slow, not_pdf, unwritable
+	// Nothing is left at $copy: hand over the original, or nothing.
+}
+```
+
+The copy is the original byte for byte, then an incremental update (ISO 32000
+§7.5.6): each page written again with one more content stream and a font and
+a transparency added to its resources under names it does not already use,
+and a cross-reference section for those objects alone — a table after a
+table, a stream after a stream. Nothing of the original is rewritten,
+recompressed or even decoded, so a 90 MB file with three hundred pages is
+stamped in hundredths of a second with a few megabytes of memory: the copy
+is a stream copy, and the stamp's drawing is shared by every page of the
+same size. The original's drawing is wrapped in `q`/`Q`, so whatever state
+it leaves behind is put back before the stamp.
+
+It reads what real files are made of: classic cross-reference tables,
+the cross-reference and object streams of PDF 1.5 (with their PNG
+predictors), hybrids, files already updated many times — free entries and
+all — linearised files, page trees of any depth whose pages inherit their
+resources, boxes and turn, and `/Contents` as one stream, an array, a
+reference to an array, or nothing. The stamp goes along the edge of the page
+as it is shown — inside the CropBox, whatever the `/Rotate` — and, after
+writing, the copy is read back and every page checked for it. A table whose
+offsets are a few bytes out, a `startxref` that misses, junk after `%%EOF`:
+read as viewers read them.
+
+The line is set in Helvetica when Windows-1252 has every character, which
+embeds nothing. Greek, Cyrillic, Polish and the rest of Europe are set in a
+subset of Noto Sans (or `family:`, a `FontFamily` of your own — a CJK face
+for Chinese names). What neither can print loses its accents or becomes `?`,
+and `$result->exact` says so.
+
+**Refused**, with nothing written: an encrypted file (any password, RC4 or
+AES — an update in the clear would not be read); a file with no PDF header,
+no `startxref`, or a cross-reference section that is not there; a page tree
+that loops or has no pages; a cross-reference or object stream encoded with
+anything but Flate or ASCIIHex, or inflating past 64 MB; more than 100,000
+pages; and the deadline passing. `Stamper::check( $path )` asks the same
+questions without writing anything.
+
 ## Downloads
 
 `Download::send( $bytes, $filename, $inline )` calls `nocache_headers()` when
@@ -632,6 +701,18 @@ oversized and hostile files — a deflate bomb among them — are each refused w
 their reason. The decoder, the placement and the embedding were mutation-checked:
 every change that alters a result fails the suite.
 
+The stamper is tested against a corpus of every shape it reads — this
+library's golden documents, a file from macOS's Quartz, files qpdf made over
+(object streams, linearised, turned), and files built by hand in
+`tests/Support/Corpus.php` (a hybrid, two incremental updates, inherited
+resources and turns, every shape of `/Contents`, an off-origin CropBox,
+offsets a few bytes out, a deep page tree). Each copy has to start with its
+original's bytes, read back with every page, show the stamp and every word
+the page had, and pass `qpdf --check` wherever the original did; poppler's
+word boxes place the stamp on portrait, landscape and turned pages.
+Encrypted (RC4 and AES-256, `tests/stamping/`), truncated and damaged files
+are refused with nothing left behind. Its rules were mutation-checked.
+
 The TrueType reader and subsetter are tested against fonts the suite builds to
 order — format 4 and 12 maps, short and long `loca`, composites of composites
 with every transform size, damaged and hostile files — and against the bundled
@@ -658,7 +739,8 @@ composer test             # then runs them too
 * No right-to-left or shaped scripts — Arabic, Hebrew, the Indic scripts — and no kerning or ligatures (see [Fonts](#fonts)); mPDF does those
 * No Factur-X Extended or XRechnung profiles, and no PDF/A levels but 3b — no tagged PDF, so not PDF/A-3a or PDF/UA
 * No HTML or CSS
-* No forms, encryption or signatures, and no reading existing PDFs — so no turning someone else's PDF into an e-invoice
+* No forms, encryption or signatures, and no reading of existing PDFs beyond what stamping needs — so no turning someone else's PDF into an e-invoice, and no stamping an encrypted one
+* A stamped copy of a signed PDF still opens, but its signature no longer covers the whole file, and a viewer says so
 
 For those, use a full library. This one is for documents you generate.
 
@@ -670,6 +752,10 @@ For those, use a full library. This one is for documents you generate.
   JPEG, PNG and SVG, writing the file and its PDF/A-3 parts.
 * `src/Templates/`: the built-in invoice, receipt and statement, the Factur-X
   writer and the wording (`Language`, `Translations`, `Translator`).
+* `src/Reading/` (with `src/Traits/Reader/`): reading an existing PDF — the
+  object syntax, cross-reference sections, object streams and the page tree.
+  `src/Stamping/` (with `src/Traits/Stamper/`): the stamp, where it goes, and
+  the incremental update.
 * `src/Models/`: data shapes. At the top the drawing vocabulary (`Align`, `Fit`,
   `Color`, `Font`, `FontFamily`, `PageSize`, `Orientation`, `Attachment`,
   `Relationship`); in `Models/Templates/` what a template is given (`Party`,
@@ -687,6 +773,7 @@ For those, use a full library. This one is for documents you generate.
 * A payment code's fields are single lines and its IBAN and BIC are checked, so no value can add a line to the payment instructions
 * A download's file name loses line breaks, quotes and path separators, and an attachment's name loses its folders
 * Very long unbroken text wraps and truncates in linear time
+* A PDF being stamped is read in pieces from a path on this server (no stream wrapper), never whole; nesting is bounded, a page tree that loops or lists a page twice is refused, streams inflate a piece at a time to a limit, and the copy is checked before it is returned
 
 ## Requirements
 
