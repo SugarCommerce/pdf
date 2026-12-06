@@ -234,6 +234,9 @@ final class ExcerptTest extends TestCase {
 			mkdir( $folder, 0777, true );
 		}
 
-		return $this->made[] = $folder . '/' . bin2hex( random_bytes( 8 ) ) . '.pdf';
+		$path         = $folder . '/' . bin2hex( random_bytes( 8 ) ) . '.pdf';
+		$this->made[] = $path;
+
+		return $path;
 	}
 }
