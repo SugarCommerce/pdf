@@ -146,6 +146,22 @@ trait Objects {
 	}
 
 	/**
+	 * A stream's bytes as they are in the file, filters and all: what a
+	 * copy of the stream into another file carries across.
+	 *
+	 * @since 1.7.0
+	 *
+	 * @param Stream $stream The stream.
+	 *
+	 * @return string
+	 *
+	 * @throws Unreadable When it is larger than is read, or never ends.
+	 */
+	public function raw_stream( Stream $stream ): string {
+		return $this->stream_bytes( $stream );
+	}
+
+	/**
 	 * The object at an offset in the file.
 	 *
 	 * @param int      $offset   Where `n g obj` starts.

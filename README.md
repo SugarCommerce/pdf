@@ -657,6 +657,35 @@ anything but Flate or ASCIIHex, or inflating past 64 MB; more than 100,000
 pages; and the deadline passing. `Stamper::check( $path )` asks the same
 questions without writing anything.
 
+## The first pages of an existing PDF
+
+A preview of a book, a course or a score -- its first five pages as a small
+PDF of their own, which never holds the rest:
+
+```php
+use SugarCommerce\Pdf\Excerpting\{Excerpt, Refused};
+
+try {
+	$made = Excerpt::first( $book, $preview, 5, microtime( true ) + 10 );
+
+	$made->pages; $made->total; $made->bytes; // 5, 212, 184320
+} catch ( Refused $refused ) {
+	$refused->reason; // encrypted, damaged, unsupported, too_large, too_slow, not_pdf, unwritable
+	// Nothing is left at $preview.
+}
+```
+
+Unlike a stamp, this is a new file written from nothing: a catalogue, a page
+tree and the pages taken, and only the objects those pages reach -- their
+drawing, fonts, pictures and forms, copied byte for byte, never decoded.
+What a page points at elsewhere is not followed: its links and notes
+(`/Annots`), the outline, the structure tree, the other pages. A reference
+that would reach another page, the page tree or the catalogue is written as
+null, so nothing of the rest can come across inside something a page does
+use. Each page keeps what it inherited (resources, boxes, turn) written on
+itself. The excerpt is read back before it is handed over; a book with fewer
+pages than asked for gives all it has.
+
 ## Downloads
 
 `Download::send( $bytes, $filename, $inline )` calls `nocache_headers()` when
@@ -755,7 +784,8 @@ For those, use a full library. This one is for documents you generate.
 * `src/Reading/` (with `src/Traits/Reader/`): reading an existing PDF — the
   object syntax, cross-reference sections, object streams and the page tree.
   `src/Stamping/` (with `src/Traits/Stamper/`): the stamp, where it goes, and
-  the incremental update.
+  the incremental update. `src/Excerpting/`: the first pages as a file of
+  their own.
 * `src/Models/`: data shapes. At the top the drawing vocabulary (`Align`, `Fit`,
   `Color`, `Font`, `FontFamily`, `PageSize`, `Orientation`, `Attachment`,
   `Relationship`); in `Models/Templates/` what a template is given (`Party`,
