@@ -8,7 +8,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\ImageFormats;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

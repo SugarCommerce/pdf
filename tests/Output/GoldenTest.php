@@ -20,7 +20,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\Output;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -272,7 +272,7 @@ final class GoldenTest extends TestCase {
 	 * @return string
 	 */
 	private function golden( string $file, string $actual ): string {
-		$path = __DIR__ . '/golden/' . $file;
+		$path = __DIR__ . '/../golden/' . $file;
 
 		if ( '' !== (string) getenv( 'UPDATE_GOLDEN' ) ) {
 			if ( ! is_dir( dirname( $path ) ) ) {

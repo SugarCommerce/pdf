@@ -10,7 +10,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 use SugarCommerce\Pdf\Models\Templates\Branding;

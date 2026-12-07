@@ -13,7 +13,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\Reading;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -148,7 +148,7 @@ final class ExcerptTest extends TestCase {
 	public static function refusals(): array {
 		return array(
 			'not a PDF'                        => array( 'Hello, world.', Unreadable::NOT_PDF ),
-			'encrypted, RC4, no user password' => array( (string) file_get_contents( __DIR__ . '/stamping/encrypted-rc4.pdf' ), Unreadable::ENCRYPTED ),
+			'encrypted, RC4, no user password' => array( (string) file_get_contents( __DIR__ . '/../stamping/encrypted-rc4.pdf' ), Unreadable::ENCRYPTED ),
 		);
 	}
 
@@ -228,7 +228,7 @@ final class ExcerptTest extends TestCase {
 	 * @return string
 	 */
 	private function path(): string {
-		$folder = __DIR__ . '/.tmp';
+		$folder = __DIR__ . '/../.tmp';
 
 		if ( ! is_dir( $folder ) ) {
 			mkdir( $folder, 0777, true );

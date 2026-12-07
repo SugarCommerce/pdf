@@ -11,7 +11,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\Fonts;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -396,7 +396,7 @@ final class TrueTypeTest extends TestCase {
 	 * to something enormous is refused without loading it into memory.
 	 */
 	public function test_a_file_too_large_to_be_a_font_is_not_read(): void {
-		$path = dirname( __DIR__ ) . '/tests/.tmp/huge.ttf';
+		$path = dirname( __DIR__, 2 ) . '/tests/.tmp/huge.ttf';
 
 		if ( ! is_dir( dirname( $path ) ) ) {
 			mkdir( dirname( $path ), 0777, true );

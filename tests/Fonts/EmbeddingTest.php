@@ -11,7 +11,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\Fonts;
 
 use PHPUnit\Framework\TestCase;
 use SugarCommerce\Pdf\Document;
@@ -440,7 +440,7 @@ final class EmbeddingTest extends TestCase {
 	}
 
 	public function test_a_family_of_files_that_cannot_be_embedded_says_which(): void {
-		$path = dirname( __DIR__ ) . '/tests/.tmp/variable.ttf';
+		$path = dirname( __DIR__, 2 ) . '/tests/.tmp/variable.ttf';
 
 		if ( ! is_dir( dirname( $path ) ) ) {
 			mkdir( dirname( $path ), 0777, true );
@@ -449,7 +449,7 @@ final class EmbeddingTest extends TestCase {
 		file_put_contents( $path, FontBuilder::font( array( 'extra' => array( 'fvar' => str_repeat( "\0", 16 ) ) ) ) );
 
 		try {
-			FontFamily::files( dirname( __DIR__ ) . '/fonts/NotoSans-Regular.ttf', $path );
+			FontFamily::files( dirname( __DIR__, 2 ) . '/fonts/NotoSans-Regular.ttf', $path );
 			$this->fail( 'A variable font was accepted.' );
 		} catch ( \InvalidArgumentException $error ) {
 			$this->assertStringContainsString( 'variable.ttf is a variable font', $error->getMessage() );

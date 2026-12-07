@@ -18,7 +18,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\Output;
 
 use PHPUnit\Framework\TestCase;
 use SugarCommerce\Pdf\Tests\Support\{Fixtures, Validators};

@@ -8,7 +8,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\ImageFormats;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -75,7 +75,7 @@ final class ImageTest extends TestCase {
 	}
 
 	public function test_a_file_too_large_is_refused_before_it_is_read(): void {
-		$path = dirname( __DIR__ ) . '/tests/.tmp/huge.png';
+		$path = dirname( __DIR__, 2 ) . '/tests/.tmp/huge.png';
 
 		if ( ! is_dir( dirname( $path ) ) ) {
 			mkdir( dirname( $path ), 0777, true );

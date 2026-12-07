@@ -15,7 +15,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\Reading;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -65,11 +65,11 @@ final class StampingTest extends TestCase {
 		}
 
 		foreach ( array( 'long', 'international', 'typeface', 'receipt-logo', 'einvoice-en16931' ) as $golden ) {
-			$all[ 'this library: ' . $golden ] = array( (string) file_get_contents( __DIR__ . '/golden/' . $golden . '.pdf' ) );
+			$all[ 'this library: ' . $golden ] = array( (string) file_get_contents( __DIR__ . '/../golden/' . $golden . '.pdf' ) );
 		}
 
 		foreach ( array( 'quartz', 'qpdf-object-streams', 'qpdf-linearized', 'qpdf-rotated' ) as $fixture ) {
-			$all[ $fixture ] = array( (string) file_get_contents( __DIR__ . '/stamping/' . $fixture . '.pdf' ) );
+			$all[ $fixture ] = array( (string) file_get_contents( __DIR__ . '/../stamping/' . $fixture . '.pdf' ) );
 		}
 
 		return $all;
@@ -346,7 +346,7 @@ final class StampingTest extends TestCase {
 
 		$this->assertStringContainsString( 'Licensed to Zoë', $info );
 
-		$archival = (string) file_get_contents( __DIR__ . '/golden/einvoice-en16931.pdf' );
+		$archival = (string) file_get_contents( __DIR__ . '/../golden/einvoice-en16931.pdf' );
 
 		[ , $kept ] = $this->stamp( $archival, new Stamp( self::LINE, subject: 'Licensed to Zoë' ) );
 
@@ -360,8 +360,8 @@ final class StampingTest extends TestCase {
 		$plain = Corpus::plain( 2 );
 
 		return array(
-			'encrypted, RC4, no user password' => array( (string) file_get_contents( __DIR__ . '/stamping/encrypted-rc4.pdf' ), Unreadable::ENCRYPTED ),
-			'encrypted, AES-256'               => array( (string) file_get_contents( __DIR__ . '/stamping/encrypted-aes256.pdf' ), Unreadable::ENCRYPTED ),
+			'encrypted, RC4, no user password' => array( (string) file_get_contents( __DIR__ . '/../stamping/encrypted-rc4.pdf' ), Unreadable::ENCRYPTED ),
+			'encrypted, AES-256'               => array( (string) file_get_contents( __DIR__ . '/../stamping/encrypted-aes256.pdf' ), Unreadable::ENCRYPTED ),
 			'not a PDF'                        => array( "PK\x03\x04 a zip", Unreadable::NOT_PDF ),
 			'an empty file'                    => array( '', Unreadable::NOT_PDF ),
 			'cut off half way'                 => array( substr( $plain, 0, intdiv( strlen( $plain ), 2 ) ), Unreadable::DAMAGED ),
@@ -403,7 +403,7 @@ final class StampingTest extends TestCase {
 		$this->expectExceptionObject( new Refused( Unreadable::NOT_PDF, '' ) );
 
 		try {
-			Stamper::stamp( __DIR__ . '/stamping/missing.pdf', $this->path(), new Stamp( self::LINE ) );
+			Stamper::stamp( __DIR__ . '/../stamping/missing.pdf', $this->path(), new Stamp( self::LINE ) );
 		} catch ( Refused $refused ) {
 			$this->assertSame( Unreadable::NOT_PDF, $refused->reason );
 			throw new Refused( $refused->reason, '' );
@@ -433,7 +433,7 @@ final class StampingTest extends TestCase {
 		$this->expectExceptionObject( new Refused( Refused::UNWRITABLE, '' ) );
 
 		try {
-			Stamper::stamp( $this->file( Corpus::plain( 1 ) ), __DIR__ . '/.tmp/no/such/folder/copy.pdf', new Stamp( self::LINE ) );
+			Stamper::stamp( $this->file( Corpus::plain( 1 ) ), __DIR__ . '/../.tmp/no/such/folder/copy.pdf', new Stamp( self::LINE ) );
 		} catch ( Refused $refused ) {
 			throw new Refused( $refused->reason, '' );
 		}
@@ -456,7 +456,7 @@ final class StampingTest extends TestCase {
 	 * kilobytes: one drawing for every page of the same size.
 	 */
 	public function test_pages_of_one_size_share_one_drawing(): void {
-		$original           = (string) file_get_contents( __DIR__ . '/golden/long.pdf' );
+		$original           = (string) file_get_contents( __DIR__ . '/../golden/long.pdf' );
 		[ $result, $copy ] = $this->stamp( $original, new Stamp( self::LINE ) );
 
 		$this->assertGreaterThan( 1, $result->pages );
@@ -579,7 +579,7 @@ final class StampingTest extends TestCase {
 	 * @return string
 	 */
 	private function path(): string {
-		$folder = __DIR__ . '/.tmp';
+		$folder = __DIR__ . '/../.tmp';
 
 		if ( ! is_dir( $folder ) ) {
 			mkdir( $folder, 0777, true );

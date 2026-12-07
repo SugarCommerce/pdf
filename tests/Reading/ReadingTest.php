@@ -8,7 +8,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\Reading;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -287,7 +287,7 @@ final class ReadingTest extends TestCase {
 	 * @return string
 	 */
 	private function file( string $bytes ): string {
-		$folder = __DIR__ . '/.tmp';
+		$folder = __DIR__ . '/../.tmp';
 
 		if ( ! is_dir( $folder ) ) {
 			mkdir( $folder, 0777, true );

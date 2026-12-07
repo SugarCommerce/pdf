@@ -10,7 +10,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\Fonts;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
@@ -93,7 +93,7 @@ final class EncodingTest extends TestCase {
 	 */
 	#[RunInSeparateProcess]
 	public function test_an_iconv_without_transliteration_changes_nothing(): void {
-		require_once __DIR__ . '/Support/IconvWithoutTranslit.php';
+		require_once __DIR__ . '/../Support/IconvWithoutTranslit.php';
 
 		$this->assertFalse( \SugarCommerce\Pdf\Traits\Document\iconv( 'UTF-8', 'Windows-1252//TRANSLIT', 'é' ) );
 		$this->assertSame( bin2hex( self::CAFE ), bin2hex( Document::escape( 'Café £5 €5 Zoë' ) ) );

@@ -12,7 +12,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Pdf\Tests;
+namespace SugarCommerce\Pdf\Tests\Output;
 
 use PHPUnit\Framework\TestCase;
 use SugarCommerce\Pdf\Document;
@@ -229,7 +229,7 @@ final class ArchivalTest extends TestCase {
 		$profile = Reader::objects( $bytes )[ (int) $intent[1] ];
 
 		$this->assertStringStartsWith( '<</N 3 ', $profile['dict'] );
-		$this->assertSame( file_get_contents( dirname( __DIR__ ) . '/' . Archival::PROFILE ), $profile['stream'] );
+		$this->assertSame( file_get_contents( dirname( __DIR__, 2 ) . '/' . Archival::PROFILE ), $profile['stream'] );
 		$this->assertSame( Archival::profile(), $profile['stream'] );
 	}
 
@@ -241,7 +241,7 @@ final class ArchivalTest extends TestCase {
 		$this->assertSame( 'mntr', substr( $profile, 12, 4 ) );
 		$this->assertSame( 'RGB ', substr( $profile, 16, 4 ) );
 		$this->assertSame( 'acsp', substr( $profile, 36, 4 ) );
-		$this->assertStringContainsString( 'CC0', (string) file_get_contents( dirname( __DIR__ ) . '/icc/LICENSE.txt' ) );
+		$this->assertStringContainsString( 'CC0', (string) file_get_contents( dirname( __DIR__, 2 ) . '/icc/LICENSE.txt' ) );
 	}
 
 	public function test_a_cmyk_jpeg_is_refused_and_said_so(): void {
@@ -428,7 +428,7 @@ final class ArchivalTest extends TestCase {
 	public function test_poppler_saves_the_attachment_out_byte_for_byte(): void {
 		$xml    = "<?xml version=\"1.0\"?>\n<x>Łódź</x>\n";
 		$bytes  = ( new Document() )->archival()->attach( new Attachment( 'factur-x.xml', $xml, 'text/xml' ) )->text( 'x' )->render();
-		$folder = dirname( __DIR__ ) . '/tests/.tmp/' . bin2hex( random_bytes( 6 ) );
+		$folder = dirname( __DIR__, 2 ) . '/tests/.tmp/' . bin2hex( random_bytes( 6 ) );
 
 		mkdir( $folder, 0777, true );
 
