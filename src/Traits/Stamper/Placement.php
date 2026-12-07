@@ -50,6 +50,7 @@ trait Placement {
 	 *
 	 * @return array{box: list<float>, rotate: int} The visible box as
 	 *         x0, y0, x1, y1, and the turn: 0, 90, 180 or 270.
+	 * @since 1.0.0
 	 */
 	private static function geometry( Reader $reader, array $inherited ): array {
 		$media = self::rectangle( $reader, $inherited['MediaBox'] ?? null ) ?? self::DEFAULT_BOX;
@@ -79,6 +80,7 @@ trait Placement {
 	 * @param mixed  $value  `[x0 y0 x1 y1]`, perhaps a reference.
 	 *
 	 * @return list<float>|null Null when it is not a rectangle.
+	 * @since 1.0.0
 	 */
 	private static function rectangle( Reader $reader, mixed $value ): ?array {
 		$value = $reader->resolve( $value );
@@ -116,6 +118,7 @@ trait Placement {
 	 * @param int         $rotate The turn.
 	 *
 	 * @return array{0: list<float>, 1: float, 2: float}
+	 * @since 1.0.0
 	 */
 	private static function frame( array $box, int $rotate ): array {
 		[ $x0, $y0, $x1, $y1 ] = $box;
@@ -144,6 +147,7 @@ trait Placement {
 	 * @param string                                                                $gs_name   The transparency's.
 	 *
 	 * @return array{0: string, 1: string} The content stream, and the text as drawn.
+	 * @since 1.0.0
 	 */
 	private static function drawing( array $lettering, Stamp $stamp, array $geometry, string $font_name, string $gs_name ): array {
 		[ $matrix, $width, $height ] = self::frame( $geometry['box'], $geometry['rotate'] );
@@ -196,6 +200,7 @@ trait Placement {
 	 * @param mixed  $value  `/Resources`, the page's own or inherited.
 	 *
 	 * @return array{base: Dictionary, Font: Dictionary, ExtGState: Dictionary}
+	 * @since 1.0.0
 	 */
 	private static function resources( Reader $reader, mixed $value ): array {
 		$base  = $reader->resolve( $value );
@@ -217,6 +222,7 @@ trait Placement {
 	 * @param string     $name       The name wanted.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function free_name( Dictionary $dictionary, string $name ): string {
 		$free = $name;
@@ -239,6 +245,7 @@ trait Placement {
 	 * @param Reference                                                       $state     The transparency.
 	 *
 	 * @return Dictionary
+	 * @since 1.0.0
 	 */
 	private static function merged( array $resources, string $font_name, Reference $font, string $gs_name, Reference $state ): Dictionary {
 		return $resources['base']
@@ -254,6 +261,7 @@ trait Placement {
 	 *                         reference to an array, or nothing.
 	 *
 	 * @return list<mixed>
+	 * @since 1.0.0
 	 */
 	private static function contents( Reader $reader, mixed $contents ): array {
 		if ( $contents instanceof Reference ) {

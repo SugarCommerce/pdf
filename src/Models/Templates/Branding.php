@@ -21,8 +21,6 @@ use SugarCommerce\Pdf\Models\FontFamily;
 use SugarCommerce\Pdf\Templates\Translator;
 
 /**
- * Class Branding
- *
  * Everything about how a document looks, separated from what it says, so
  * one definition styles every invoice, statement and receipt you issue.
  *

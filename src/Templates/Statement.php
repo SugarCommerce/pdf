@@ -23,8 +23,6 @@ use SugarCommerce\Pdf\Models\Templates\Party;
 use SugarCommerce\Pdf\Table;
 
 /**
- * Class Statement
- *
  * A running account over a period: transactions, a closing balance, and
  * headers that repeat on every page.
  *

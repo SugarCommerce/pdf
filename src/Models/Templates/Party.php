@@ -16,7 +16,7 @@ use SugarCommerce\Pdf\Templates\Language;
 use SugarCommerce\Pdf\Templates\Translator;
 
 /**
- * Class Party
+ * A billed or billing party.
  *
  * @since 1.0.0
  */

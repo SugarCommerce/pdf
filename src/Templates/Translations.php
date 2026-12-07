@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Templates;
 
 /**
- * Class Translations
- *
  * Wraps a callable, so an existing translation system becomes a
  * {@see Translator} in one line and the strings in your PDFs go through
  * the same workflow as everything else you translate.

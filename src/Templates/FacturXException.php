@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Templates;
 
 /**
- * Class FacturXException
- *
  * Thrown rather than writing XML a buyer's system would reject: the
  * rejection arrives days later, against the seller's name. Every problem
  * found is listed, one sentence each, so they can all be fixed at once.
@@ -27,6 +25,7 @@ final class FacturXException extends \DomainException {
 	 * Every problem found.
 	 *
 	 * @param list<string> $problems One sentence each.
+	 * @since 1.0.0
 	 */
 	public function __construct( public readonly array $problems ) {
 		parent::__construct( 'This cannot be sent as an e-invoice: ' . implode( ' ', $problems ) );

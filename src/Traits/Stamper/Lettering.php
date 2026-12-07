@@ -50,6 +50,7 @@ trait Lettering {
 	 *         The subset, or null for Helvetica; the font's name; whether
 	 *         the text is exactly as given; the text, as Windows-1252 bytes
 	 *         for Helvetica and UTF-8 for a subset.
+	 * @since 1.0.0
 	 */
 	private static function lettering( Stamp $stamp ): array {
 		$text  = class_exists( \Normalizer::class ) ? (string) \Normalizer::normalize( $stamp->text, \Normalizer::FORM_C ) : $stamp->text;
@@ -99,6 +100,7 @@ trait Lettering {
 	 * @param int $code A code point.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function printable( int $code ): bool {
 		return ( $code >= 0x20 && $code < 0x7F )
@@ -114,6 +116,7 @@ trait Lettering {
 	 * @param float                                                                 $size      The size in points.
 	 *
 	 * @return float Points.
+	 * @since 1.0.0
 	 */
 	private static function measure( array $lettering, string $text, float $size ): float {
 		return null === $lettering['font']
@@ -130,6 +133,7 @@ trait Lettering {
 	 * @param float                                                                 $size      The size in points.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function shorten( array $lettering, string $text, float $width, float $size ): string {
 		if ( null === $lettering['font'] ) {
@@ -169,6 +173,7 @@ trait Lettering {
 	 * @param string                                                                $text      The text.
 	 *
 	 * @return string `(…)` or `<…>`.
+	 * @since 1.0.0
 	 */
 	private static function shown( array $lettering, string $text ): string {
 		if ( null === $lettering['font'] ) {
@@ -185,6 +190,7 @@ trait Lettering {
 	 * @param string                                                                $text      The text.
 	 *
 	 * @return string UTF-8.
+	 * @since 1.0.0
 	 */
 	private static function readable( array $lettering, string $text ): string {
 		return null === $lettering['font'] ? (string) mb_convert_encoding( $text, 'UTF-8', 'Windows-1252' ) : $text;

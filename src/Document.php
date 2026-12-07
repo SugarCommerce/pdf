@@ -19,8 +19,6 @@ use SugarCommerce\Pdf\Models\PageSize;
 use SugarCommerce\Pdf\Traits\Document\{Archiving, Encoding, Fonts, Images, Measuring, Output, Text, Vector};
 
 /**
- * Class Document
- *
  * Builds invoices, statements and reports — text, tables, rules, boxes,
  * vector logos and pictures ({@see Image}) — with no dependencies.
  *

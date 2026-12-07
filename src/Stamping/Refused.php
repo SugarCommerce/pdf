@@ -15,8 +15,6 @@ namespace SugarCommerce\Pdf\Stamping;
 use SugarCommerce\Pdf\Reading\Unreadable;
 
 /**
- * Class Refused
- *
  * Thrown instead of writing a file that might not open. Nothing is left
  * at the target: the caller still has the original to hand over, which is
  * always better than a broken copy.

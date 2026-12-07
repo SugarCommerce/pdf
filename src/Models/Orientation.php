@@ -13,7 +13,7 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models;
 
 /**
- * Enum Orientation
+ * Page orientation.
  *
  * @since 1.0.0
  */

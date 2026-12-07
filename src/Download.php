@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf;
 
 /**
- * Class Download
- *
  * The headers a "download invoice" link answers with, and the one call that
  * sends them. The file name is the part worth care: it is usually built from
  * an order number and a customer's name, and it lands in a header, where a

@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Unreadable
- *
  * Why a file could not be read, as a word a caller can act on, and a
  * sentence for a log.
  *

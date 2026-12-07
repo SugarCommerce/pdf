@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models\Templates;
 
 /**
- * Class TotalsLine
- *
  * A line of a {@see Totals}: a price in minor units, how many, and — when
  * an invoice mixes rates — the rate this line is taxed at.
  *

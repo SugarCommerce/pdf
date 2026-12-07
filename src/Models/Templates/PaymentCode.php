@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models\Templates;
 
 /**
- * Class PaymentCode
- *
  * The square somebody points a phone at, and the words under it.
  *
  * A payment code turns "read these sixteen digits off the page and type

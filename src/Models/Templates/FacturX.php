@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models\Templates;
 
 /**
- * Class FacturX
- *
  * The machine-readable half of an invoice, beside {@see \SugarCommerce\Pdf\Templates\Invoice}.
  *
  * Germany's e-invoicing mandate is phasing in, France's follows, and both

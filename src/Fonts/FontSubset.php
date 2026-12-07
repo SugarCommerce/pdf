@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Fonts;
 
 /**
- * Class FontSubset
- *
  * Records which glyphs of a {@see TrueType} a document draws, writes text
  * as those glyphs, and turns them into the PDF objects that embed them.
  *

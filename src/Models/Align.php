@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models;
 
 /**
- * Enum Align
- *
  * Right alignment is the one that matters. A column of money read down
  * the page is only legible when the decimal points line up, and in a
  * proportional font that cannot be faked with padding — it needs the

@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Parser
- *
  * The object syntax of ISO 32000 §7.3: names, numbers, strings,
  * arrays, dictionaries and references, from a run of bytes. A string is
  * kept as written and a number as its digits, so what is read can be
@@ -193,6 +191,7 @@ final class Parser {
 	 *
 	 * @throws \LengthException When there is more of the file to read.
 	 * @throws Unreadable       When there is not.
+	 * @since 1.0.0
 	 */
 	private function need( int $end ): string {
 		if ( $end <= $this->length ) {
@@ -213,9 +212,10 @@ final class Parser {
 	}
 
 	/**
-	 * `/Name`.
+	 * A name object, `/Name`, as written.
 	 *
 	 * @return Name
+	 * @since 1.0.0
 	 */
 	private function name(): Name {
 		++$this->position;
@@ -233,6 +233,7 @@ final class Parser {
 	 * `(a string)`, with nested brackets and escapes.
 	 *
 	 * @return Text
+	 * @since 1.0.0
 	 */
 	private function literal(): Text {
 		$start = $this->position;
@@ -260,9 +261,11 @@ final class Parser {
 	}
 
 	/**
-	 * `<48656C6C6F>`.
+	 * A hex string, `<48656C6C6F>`, kept as written once its digits are
+	 * checked.
 	 *
 	 * @return Text
+	 * @since 1.0.0
 	 */
 	private function hex(): Text {
 		$end = strpos( $this->bytes, '>', $this->position );
@@ -284,11 +287,12 @@ final class Parser {
 	}
 
 	/**
-	 * `[ … ]`.
+	 * An array, `[ … ]`, and everything in it.
 	 *
 	 * @param int $depth How deep this is.
 	 *
 	 * @return list<mixed>
+	 * @since 1.0.0
 	 */
 	private function array( int $depth ): array {
 		++$this->position;
@@ -310,11 +314,12 @@ final class Parser {
 	}
 
 	/**
-	 * `<< /Key value … >>`.
+	 * A dictionary, `<< /Key value … >>`, and everything in it.
 	 *
 	 * @param int $depth How deep this is.
 	 *
 	 * @return Dictionary
+	 * @since 1.0.0
 	 */
 	private function dictionary( int $depth ): Dictionary {
 		$this->position += 2;
@@ -354,6 +359,7 @@ final class Parser {
 	 * A number, or the `12 0 R` a whole number can begin.
 	 *
 	 * @return Token|Reference
+	 * @since 1.0.0
 	 */
 	private function number(): Token|Reference {
 		$length = strspn( $this->bytes, '+-.0123456789', $this->position );
@@ -387,11 +393,12 @@ final class Parser {
 	}
 
 	/**
-	 * `true`, `false`, `null`.
+	 * A keyword: `true`, `false`, `null`.
 	 *
 	 * @return Token
 	 *
 	 * @throws Unreadable When it is any other word.
+	 * @since 1.0.0
 	 */
 	private function word(): Token {
 		$length = strcspn( $this->bytes, self::ENDS, $this->position );

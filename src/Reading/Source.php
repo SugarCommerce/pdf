@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Source
- *
  * An open file and the pieces of it asked for. A PDF is read from its end
  * and then by the offsets its tables give, so the whole of a large file is
  * never in memory -- only the objects that are looked at.

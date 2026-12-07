@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Templates;
 
 /**
- * Class Rows
- *
  * Every template takes several label/value blocks — totals, details,
  * a breakdown, closing figures — and the natural way to write one is a
  * map:

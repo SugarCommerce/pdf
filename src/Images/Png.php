@@ -16,8 +16,6 @@ use SugarCommerce\Pdf\Image;
 use SugarCommerce\Pdf\Traits\Png\{Chunks, Pixels};
 
 /**
- * Class Png
- *
  * Turns a PNG file into what a PDF image needs: samples, a colour space
  * and, where the file has transparency, a soft mask.
  *

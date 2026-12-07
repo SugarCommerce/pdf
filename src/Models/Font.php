@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models;
 
 /**
- * Enum Font
- *
  * The base-14 fonts every PDF reader is required to have, so nothing
  * needs embedding and the output stays a few kilobytes — and the roles
  * layout code asks for: regular, bold, italic, monospaced. A document set

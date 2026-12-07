@@ -15,8 +15,6 @@ namespace SugarCommerce\Pdf\Models;
 use SugarCommerce\Text\Display\Color as Hex;
 
 /**
- * Class Color
- *
  * PDF works in 0-1 floats per channel; this takes the 0-255 values
  * people actually have.
  *
@@ -74,7 +72,7 @@ final readonly class Color {
 	}
 
 	/**
-	 * Black.
+	 * Black: nought red, green and blue.
 	 *
 	 * @since 1.0.0
 	 *

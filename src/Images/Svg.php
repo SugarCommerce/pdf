@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Images;
 
 /**
- * Class Svg
- *
  * Converts an SVG `d` attribute into PDF path operators.
  *
  * This works because both formats describe shapes with the same three

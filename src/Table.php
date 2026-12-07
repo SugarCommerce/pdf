@@ -17,8 +17,6 @@ use SugarCommerce\Pdf\Models\Color;
 use SugarCommerce\Pdf\Models\Font;
 
 /**
- * Class Table
- *
  * Column layout with measured widths, per-column alignment, zebra
  * striping and — the part that matters for a statement — headers that
  * repeat on every page.

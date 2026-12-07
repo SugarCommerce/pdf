@@ -15,8 +15,6 @@ namespace SugarCommerce\Pdf\Models\Templates;
 use SugarCommerce\Pdf\Templates\Language;
 
 /**
- * Enum VatTreatment
- *
  * Where VAT is not charged at the normal domestic rate, the invoice has
  * to say why — and in most of the EU it has to say why in specific
  * words. An invoice missing that wording can be refused as evidence for

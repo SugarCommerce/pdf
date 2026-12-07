@@ -13,7 +13,7 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Excerpting;
 
 /**
- * Class Result
+ * What an excerpt came to.
  *
  * @since 1.7.0
  */

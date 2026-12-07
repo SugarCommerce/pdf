@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Text
- *
  * `(Hello)` or `<48656C6C6F>`, kept as the bytes the file wrote it in,
  * brackets and escapes included. Nothing here needs to know what a string
  * says, only to carry it across unchanged.

@@ -17,8 +17,6 @@ use SugarCommerce\Pdf\Traits\Reader\Objects;
 use SugarCommerce\Pdf\Traits\Reader\Pages;
 
 /**
- * Class Reader
- *
  * Enough of a PDF to add to it: the cross-reference sections from the
  * newest back -- tables and the streams of PDF 1.5, hybrids, every
  * incremental update -- the objects they point at, in the file or packed
@@ -131,6 +129,7 @@ final class Reader {
 	 * @return void
 	 *
 	 * @throws Unreadable When it does not.
+	 * @since 1.0.0
 	 */
 	private function read_header(): void {
 		$head = $this->source->read( 0, 1024 );

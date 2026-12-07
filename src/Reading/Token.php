@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Token
- *
  * Kept as written -- `0.5`, `-.25`, `true`, `null` -- and read as a
  * number only when something asks for one.
  *

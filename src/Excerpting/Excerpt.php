@@ -22,8 +22,6 @@ use SugarCommerce\Pdf\Reading\Text;
 use SugarCommerce\Pdf\Reading\Unreadable;
 
 /**
- * Class Excerpt
- *
  * The first few pages of a PDF written into a new, small file -- a preview
  * of a book, a course or a score that never holds the rest of it.
  *
@@ -116,6 +114,7 @@ final class Excerpt {
 	 * Start with an original.
 	 *
 	 * @param Reader $reader The original.
+	 * @since 1.0.0
 	 */
 	private function __construct( Reader $reader ) {
 		$this->reader = $reader;
@@ -183,6 +182,7 @@ final class Excerpt {
 	 *
 	 * @throws Refused    When it cannot be written.
 	 * @throws Unreadable When the original cannot be read for it.
+	 * @since 1.0.0
 	 */
 	private function write( array $pages, string $target ): int {
 		$objects = array();
@@ -262,6 +262,7 @@ final class Excerpt {
 	 * @return string
 	 *
 	 * @throws Unreadable When a stream's bytes cannot be read.
+	 * @since 1.0.0
 	 */
 	private function body( mixed $value ): string {
 		if ( ! $value instanceof Stream ) {
@@ -287,6 +288,7 @@ final class Excerpt {
 	 *
 	 * @throws Unreadable When it nests too deep, reaches too many objects,
 	 *                    or the original cannot be read for it.
+	 * @since 1.0.0
 	 */
 	private function value( mixed $value, int $depth ): mixed {
 		if ( $depth > self::MAX_DEPTH ) {
@@ -324,6 +326,7 @@ final class Excerpt {
 	 *
 	 * @throws Unreadable When too many objects are reached, or the
 	 *                    original cannot be read for it.
+	 * @since 1.0.0
 	 */
 	private function reference( Reference $reference ): ?Reference {
 		$number = $reference->number;
@@ -355,6 +358,7 @@ final class Excerpt {
 	 * @param mixed $target The object.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function elsewhere( mixed $target ): bool {
 		$dictionary = $target instanceof Stream ? $target->dictionary : $target;
@@ -382,6 +386,7 @@ final class Excerpt {
 	 * @return int Its size.
 	 *
 	 * @throws Refused When it cannot be written.
+	 * @since 1.0.0
 	 */
 	private function put( string $target, array $objects ): int {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Written in pieces; WP_Filesystem has no such thing.
@@ -443,6 +448,7 @@ final class Excerpt {
 	 * @return int How many were written.
 	 *
 	 * @throws Refused When they were not.
+	 * @since 1.0.0
 	 */
 	private static function chunk( $out, string $bytes, string $target ): int {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- See fopen above.
@@ -466,6 +472,7 @@ final class Excerpt {
 	 * @return void
 	 *
 	 * @throws Refused When it is not what was meant to be written.
+	 * @since 1.0.0
 	 */
 	private static function verify( string $target, int $count, float $deadline ): void {
 		try {
@@ -485,6 +492,7 @@ final class Excerpt {
 	 * @param string $target The excerpt.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private static function discard( string $target ): void {
 		if ( is_file( $target ) ) {

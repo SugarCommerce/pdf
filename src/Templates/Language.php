@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Templates;
 
 /**
- * Enum Language
- *
  * The fixed wording in the built-in templates — headings, column labels,
  * status lines — in the languages a European seller most often needs.
  *

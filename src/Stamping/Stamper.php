@@ -25,8 +25,6 @@ use SugarCommerce\Pdf\Traits\Stamper\Placement;
 use SugarCommerce\Pdf\Traits\Stamper\Update;
 
 /**
- * Class Stamper
- *
  * Stamps a line -- who a copy was sold to -- on every page of a PDF, by an
  * incremental update (ISO 32000 §7.5.6): the original's bytes are copied
  * as they are and the change is appended after them. Each page is written
@@ -159,6 +157,7 @@ final class Stamper {
 	 * @return Result
 	 *
 	 * @throws Refused When the copy cannot be written.
+	 * @since 1.0.0
 	 */
 	private static function write( Reader $reader, array $pages, string $target, Stamp $stamp ): Result {
 		$lettering = self::lettering( $stamp );
@@ -241,6 +240,7 @@ final class Stamper {
 	 * @return void
 	 *
 	 * @throws Refused When it is not what was meant to be written.
+	 * @since 1.0.0
 	 */
 	private static function verify( string $target, int $count, int $first, float $deadline ): void {
 		try {
@@ -270,6 +270,7 @@ final class Stamper {
 	 * @param string $target The copy.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private static function discard( string $target ): void {
 		if ( is_file( $target ) ) {

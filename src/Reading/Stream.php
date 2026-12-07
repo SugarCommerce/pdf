@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Stream
- *
  * A stream's dictionary and where its bytes start in the file. The bytes
  * are not read until somebody asks for them, and most never are: a page's
  * drawing is carried across untouched, so nothing here reads it.

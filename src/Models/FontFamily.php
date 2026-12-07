@@ -15,8 +15,6 @@ namespace SugarCommerce\Pdf\Models;
 use SugarCommerce\Pdf\Fonts\TrueType;
 
 /**
- * Class FontFamily
- *
  * The faces a document is set in when Helvetica is not enough — because a
  * name is in Greek or Cyrillic, or because the brand has a typeface.
  *

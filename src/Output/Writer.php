@@ -18,8 +18,6 @@ use SugarCommerce\Pdf\Models\Font;
 use SugarCommerce\Pdf\Models\Relationship;
 
 /**
- * Class Writer
- *
  * Turns page content streams into a PDF file.
  *
  * The cross-reference table is the part that has to be exact: readers

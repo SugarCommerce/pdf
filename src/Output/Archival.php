@@ -15,8 +15,6 @@ namespace SugarCommerce\Pdf\Output;
 use SugarCommerce\Pdf\Document;
 
 /**
- * Class Archival
- *
  * The XMP metadata packet, the sRGB profile and the file identifier that
  * {@see Writer} adds to a document made {@see Document::archival()}.
  *

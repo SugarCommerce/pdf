@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Filters
- *
  * Only what the streams a reader has to open are written with: the
  * cross-reference streams and object streams of PDF 1.5, which are
  * Flate-compressed, nearly always with a PNG predictor on the first. A
@@ -77,6 +75,7 @@ final class Filters {
 	 * @param int    $limit The most it may inflate to.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function inflate( string $data, int $limit ): string {
 		// zlib with its header, or a bare deflate stream from a writer that
@@ -124,6 +123,7 @@ final class Filters {
 	 * @param Dictionary $params `/DecodeParms`.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function predicted( string $data, Dictionary $params ): string {
 		$predictor = $params->integer( 'Predictor' ) ?? 1;
@@ -172,6 +172,7 @@ final class Filters {
 	 * @param int    $pixel Bytes in a pixel.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function png( string $data, int $row, int $pixel ): string {
 		$out      = '';
@@ -218,6 +219,7 @@ final class Filters {
 	 * @param int $upper The byte above and to the left.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	private static function paeth( int $left, int $up, int $upper ): int {
 		$estimate = $left + $up - $upper;
@@ -238,6 +240,7 @@ final class Filters {
 	 * @param string $data Hex digits, perhaps spaced, ending `>`.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function hex( string $data ): string {
 		$digits = (string) preg_replace( '/[^0-9A-Fa-f]/', '', strstr( $data, '>', true ) ?: $data );

@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Reference
- *
  * `12 0 R`: the object numbered 12, generation 0.
  *
  * @since 1.6.0

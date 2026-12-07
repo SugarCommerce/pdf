@@ -18,8 +18,6 @@ use SugarCommerce\Pdf\Models\Templates\FacturXProfile;
 use SugarCommerce\Pdf\Traits\FacturXWriter\{Checks, Pieces};
 
 /**
- * Class FacturXWriter
- *
  * Checks an invoice against what an e-invoice must carry, and writes it
  * as UN/CEFACT Cross Industry Invoice D16B XML in one of the four
  * {@see FacturXProfile}s. Reached through {@see Invoice::factur_x()}.

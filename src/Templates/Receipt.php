@@ -23,8 +23,6 @@ use SugarCommerce\Pdf\Models\Templates\Party;
 use SugarCommerce\Pdf\Table;
 
 /**
- * Class Receipt
- *
  * Confirmation that something has been paid — narrower and calmer than
  * an invoice, because nobody needs to act on it.
  *

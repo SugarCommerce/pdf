@@ -16,8 +16,6 @@ use SugarCommerce\Pdf\Support\LocalFile;
 use SugarCommerce\Pdf\Traits\TrueType\{Bytes, CharacterMap, Reading, Subsetting};
 
 /**
- * Class TrueType
- *
  * Enough of a `.ttf` to draw with it and embed only what was drawn: the
  * character map, the advance widths, the outlines and the few numbers a
  * layout positions baselines from.

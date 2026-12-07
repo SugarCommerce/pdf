@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Name
- *
  * `/Type`, `/Page`: kept as written, `#20` escapes and all, so it is
  * written back exactly as it was read.
  *

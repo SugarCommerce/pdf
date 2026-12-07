@@ -17,8 +17,6 @@ use SugarCommerce\Pdf\Templates\Language;
 use SugarCommerce\Pdf\Templates\Translator;
 
 /**
- * Class Totals
- *
  * Lines, a rate, discounts and a currency, and every figure that follows
  * from them — as integers until the moment they are printed.
  *

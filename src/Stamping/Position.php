@@ -15,8 +15,6 @@ namespace SugarCommerce\Pdf\Stamping;
 use SugarCommerce\Pdf\Models\Align;
 
 /**
- * Enum Position
- *
  * The foot or the head of the page, at its left, centre or right -- of
  * the page as it is shown, so a page turned with `/Rotate` has its stamp
  * along the edge a reader sees at the bottom.

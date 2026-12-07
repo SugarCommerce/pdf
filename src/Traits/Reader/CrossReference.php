@@ -114,6 +114,7 @@ trait CrossReference {
 	 * @return void
 	 *
 	 * @throws Unreadable When there is no `startxref`, or a section cannot be read.
+	 * @since 1.0.0
 	 */
 	private function read_cross_reference(): void {
 		$this->trailer   = new Dictionary();
@@ -185,6 +186,7 @@ trait CrossReference {
 	 * @return int
 	 *
 	 * @throws Unreadable When it is not there.
+	 * @since 1.0.0
 	 */
 	private function find_startxref(): int {
 		$size = $this->source->size;
@@ -217,6 +219,7 @@ trait CrossReference {
 	 * @return array{0: Dictionary, 1: bool} Its trailer, and whether it is a stream.
 	 *
 	 * @throws Unreadable When it is not there.
+	 * @since 1.0.0
 	 */
 	private function read_section( int $offset, bool $newest ): array {
 		$at = $this->locate_section( $offset );
@@ -243,6 +246,7 @@ trait CrossReference {
 	 *
 	 * @return array{0: int, 1: string}|null The offset and `table` or
 	 *                                       `stream`, or null.
+	 * @since 1.0.0
 	 */
 	private function locate_section( int $offset ): ?array {
 		$found = $this->section_at( $offset );
@@ -275,6 +279,7 @@ trait CrossReference {
 	 * @param int $offset A byte offset.
 	 *
 	 * @return string|null `table`, `stream` or null.
+	 * @since 1.0.0
 	 */
 	private function section_at( int $offset ): ?string {
 		$head   = $this->source->read( $offset, 512 );
@@ -310,6 +315,7 @@ trait CrossReference {
 	 * @param int $offset A byte offset.
 	 *
 	 * @return string|null `stream` or null.
+	 * @since 1.0.0
 	 */
 	private function stream_section_at( int $offset ): ?string {
 		try {
@@ -329,6 +335,7 @@ trait CrossReference {
 	 * @return Dictionary The trailer.
 	 *
 	 * @throws Unreadable When it is not a table.
+	 * @since 1.0.0
 	 */
 	private function read_table( int $offset ): Dictionary {
 		$head     = $this->source->read( $offset, 16 );
@@ -434,6 +441,7 @@ trait CrossReference {
 	 * @return Dictionary Its dictionary, which is its trailer.
 	 *
 	 * @throws Unreadable When it is not one.
+	 * @since 1.0.0
 	 */
 	private function read_xref_stream( int $offset ): Dictionary {
 		$stream = $this->object_at( $offset, null );
@@ -506,6 +514,7 @@ trait CrossReference {
 	 * @param int $entry  Where it is, encoded.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function note( int $number, int $entry ): void {
 		if ( ! isset( $this->entries[ $number ] ) ) {

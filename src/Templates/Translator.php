@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Templates;
 
 /**
- * Interface Translator
- *
  * How the templates get their words, without the library knowing or
  * caring where translations live.
  *

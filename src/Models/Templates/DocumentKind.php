@@ -16,8 +16,6 @@ use SugarCommerce\Pdf\Templates\Language;
 use SugarCommerce\Pdf\Templates\Translator;
 
 /**
- * Enum DocumentKind
- *
  * An invoice, a credit note, a quote and a delivery note differ in their
  * wording and in which blocks appear, not in shape, so they share one
  * template rather than a dozen near-copies that drift apart.

@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models;
 
 /**
- * Enum Fit
- *
  * The same three choices as CSS's `object-fit`, for the same reason: a
  * box and a picture rarely share a shape, and something has to give.
  *

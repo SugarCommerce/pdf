@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models\Templates;
 
 /**
- * Class LineItem
- *
  * Amounts are pre-formatted strings rather than numbers, deliberately.
  * Formatting money correctly means knowing the currency's decimal
  * exponent and its thousands convention, and that belongs in whatever

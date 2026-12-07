@@ -39,6 +39,7 @@ trait Update {
 	 * @param float $value The number.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function figure( float $value ): string {
 		return Serialiser::number( $value );
@@ -50,6 +51,7 @@ trait Update {
 	 * @param string $data Its bytes.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function stream( string $data ): string {
 		return '<</Length ' . strlen( $data ) . ">>\nstream\n" . $data . "\nendstream";
@@ -66,6 +68,7 @@ trait Update {
 	 *
 	 * @return array{0: Reference, 1: string}|null The object to write, or
 	 *                                             null for none.
+	 * @since 1.0.0
 	 */
 	private static function info( Reader $reader, Stamp $stamp, int $next ): ?array {
 		if ( '' === $stamp->subject || $reader->catalogue()->has( 'Metadata' ) ) {
@@ -86,6 +89,7 @@ trait Update {
 	 * @param string $value UTF-8.
 	 *
 	 * @return Text
+	 * @since 1.0.0
 	 */
 	private static function text_string( string $value ): Text {
 		$value = (string) preg_replace( '/[\x00-\x1F\x7F]/', '', $value );
@@ -109,6 +113,7 @@ trait Update {
 	 * @return int The copy's size.
 	 *
 	 * @throws Refused When it cannot be written.
+	 * @since 1.0.0
 	 */
 	private static function append( Reader $reader, string $target, array $objects, int $next, ?Reference $info ): int {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Written in pieces after a stream copy; WP_Filesystem has neither.
@@ -173,6 +178,7 @@ trait Update {
 	 * @return int How many were written.
 	 *
 	 * @throws Refused When they were not.
+	 * @since 1.0.0
 	 */
 	private static function put( $out, string $bytes, string $target ): int {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- See fopen above.
@@ -193,6 +199,7 @@ trait Update {
 	 * @param Reference|null $info   A new or changed information dictionary.
 	 *
 	 * @return array<string, mixed> Name => value: Root, Info, ID, Prev.
+	 * @since 1.0.0
 	 */
 	private static function trailer( Reader $reader, ?Reference $info ): array {
 		$entries = array( 'Root' => $reader->trailer->get( 'Root' ) );
@@ -224,6 +231,7 @@ trait Update {
 	 * @param array<string, mixed>              $trailer  The trailer's entries.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function xref_table( array $offsets, int $next, int $position, array $trailer ): string {
 		$table = "xref\n";
@@ -251,6 +259,7 @@ trait Update {
 	 * @param array<string, mixed>              $trailer  The trailer's entries.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function xref_stream( array $offsets, int $next, int $position, array $trailer ): string {
 		$offsets[ $next ] = array( $position, 0 );
@@ -288,6 +297,7 @@ trait Update {
 	 * @param list<int> $numbers In order.
 	 *
 	 * @return list<array{0: int, 1: int}> The first of each run and its length.
+	 * @since 1.0.0
 	 */
 	private static function runs( array $numbers ): array {
 		$runs = array();

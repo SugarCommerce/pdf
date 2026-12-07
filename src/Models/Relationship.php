@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models;
 
 /**
- * Enum Relationship
- *
  * PDF/A-3's `/AFRelationship`, written on every attached file. Not
  * decoration: a Factur-X reader looks at it to find the invoice XML, and
  * a validator checks that it agrees with the profile the XML declares.

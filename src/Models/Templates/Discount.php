@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models\Templates;
 
 /**
- * Class Discount
- *
  * A fixed amount or a percentage of the subtotal, with the label it is
  * printed under — usually the coupon code.
  *

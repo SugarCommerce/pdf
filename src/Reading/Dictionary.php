@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Dictionary
- *
  * `<< /Type /Page /Parent 3 0 R >>`, its keys in the order they were
  * written. Changing one makes a new dictionary: a page read once is
  * written back with an entry or two different, and the one read stays as

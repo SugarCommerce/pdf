@@ -16,8 +16,6 @@ use SugarCommerce\Pdf\Images\{Jpeg, Png};
 use SugarCommerce\Pdf\Support\LocalFile;
 
 /**
- * Class Image
- *
  * A JPEG or PNG, read and checked once, ready to draw on any number of
  * pages of any number of documents. A document embeds each image once
  * however many times it is drawn — a logo on every page is one copy.

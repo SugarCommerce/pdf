@@ -15,8 +15,6 @@ namespace SugarCommerce\Pdf\Images;
 use SugarCommerce\Pdf\Image;
 
 /**
- * Class Jpeg
- *
  * Reads what a PDF needs to know about a JPEG — its size, its colour
  * model, which way up it goes — and hands the compressed image over
  * untouched. A PDF reader decodes JPEG itself (`/DCTDecode`), so the scan

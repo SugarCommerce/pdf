@@ -96,6 +96,7 @@ trait Pages {
 	 * @return void
 	 *
 	 * @throws Unreadable When the tree loops, or is too deep or too large.
+	 * @since 1.0.0
 	 */
 	private function walk( Reference $node, array $inherited, int $depth, array &$pages, array &$seen ): void {
 		if ( isset( $seen[ $node->number ] ) ) {

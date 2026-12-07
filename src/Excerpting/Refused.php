@@ -15,8 +15,6 @@ namespace SugarCommerce\Pdf\Excerpting;
 use SugarCommerce\Pdf\Reading\Unreadable;
 
 /**
- * Class Refused
- *
  * An excerpt not made, and why: one of {@see Unreadable}'s reasons -- not
  * a PDF, encrypted, damaged, too large, too slow -- or that the excerpt
  * could not be written. Nothing is left at the target.

@@ -13,7 +13,7 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Stamping;
 
 /**
- * Class Result
+ * What stamping a PDF did.
  *
  * @since 1.6.0
  */

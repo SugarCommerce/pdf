@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Support;
 
 /**
- * Class LocalFile
- *
  * The one way a picture or a font is read from a path.
  *
  * PHP's file functions follow any stream wrapper a path names: ftp://

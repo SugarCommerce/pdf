@@ -26,8 +26,6 @@ use SugarCommerce\Pdf\Models\Templates\VatTreatment;
 use SugarCommerce\Pdf\Traits\Invoice\{Compliance, EInvoice, Figures, Header, Notes};
 
 /**
- * Class Invoice
- *
  * A complete invoice from data alone — no layout code at the call site.
  * The same layout makes a credit note, a quote, a proforma, a receipt and
  * the rest of {@see DocumentKind}: they differ in wording and in which

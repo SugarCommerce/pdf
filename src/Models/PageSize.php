@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models;
 
 /**
- * Enum PageSize
- *
  * Dimensions in PDF points, at 72 to the inch.
  *
  * A4 is the default because everywhere except the United States and

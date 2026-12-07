@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Reading;
 
 /**
- * Class Serialiser
- *
  * A value as PDF syntax: what was read comes out as it went in, so a
  * page written back with one entry changed differs from the original in
  * that entry and nowhere else.
@@ -77,6 +75,7 @@ final class Serialiser {
 	 * @param Dictionary $dictionary The dictionary.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function dictionary( Dictionary $dictionary ): string {
 		$out = '<<';

@@ -16,8 +16,6 @@ use SugarCommerce\Pdf\Models\Color;
 use SugarCommerce\Pdf\Models\FontFamily;
 
 /**
- * Class Stamp
- *
  * One line of text -- "Licensed to Pat Buyer · pat@example.com · Order
  * #1234" -- and where and how it is drawn. Out-of-range sizes are brought
  * into range rather than refused: a stamp is added to a file somebody has

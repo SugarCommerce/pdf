@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models;
 
 /**
- * Class Attachment
- *
  * A file a reader offers to save out, and — in a PDF/A-3 — one the
  * catalogue lists as an associated file, with how it relates to the page.
  * Factur-X is the case in mind: the invoice as XML, travelling inside the

@@ -15,8 +15,6 @@ namespace SugarCommerce\Pdf\Models\Templates;
 use SugarCommerce\Pdf\Models\Relationship;
 
 /**
- * Enum FacturXProfile
- *
  * Factur-X 1.0 — ZUGFeRD 2 in Germany, the same specification — in the
  * four profiles a {@see Totals} can fill. The value is the identifier the
  * XML declares itself with.

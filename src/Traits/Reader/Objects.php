@@ -170,6 +170,7 @@ trait Objects {
 	 * @return mixed
 	 *
 	 * @throws Unreadable When there is no such object there.
+	 * @since 1.0.0
 	 */
 	private function object_at( int $offset, ?int $expected ): mixed {
 		for ( $span = 4096; ; $span *= 4 ) {
@@ -219,6 +220,7 @@ trait Objects {
 	 * @return string
 	 *
 	 * @throws Unreadable When it is larger than is read, or never ends.
+	 * @since 1.0.0
 	 */
 	private function stream_bytes( Stream $stream ): string {
 		$length = $this->resolve( $stream->dictionary->get( 'Length' ) );
@@ -267,6 +269,7 @@ trait Objects {
 	 * @return mixed
 	 *
 	 * @throws Unreadable When the stream cannot be read.
+	 * @since 1.0.0
 	 */
 	private function packed( int $container, int $index, int $number ): mixed {
 		if ( ! isset( $this->object_streams[ $container ] ) ) {
@@ -309,6 +312,7 @@ trait Objects {
 	 * @return void
 	 *
 	 * @throws Unreadable When its table cannot be read.
+	 * @since 1.0.0
 	 */
 	private function open_object_stream( int $container, Stream $stream ): void {
 		$count = $stream->dictionary->integer( 'N' ) ?? -1;
@@ -354,6 +358,7 @@ trait Objects {
 	 * @param int $number The object's number.
 	 *
 	 * @return mixed Null when it is not found either.
+	 * @since 1.0.0
 	 */
 	private function recovered( int $number ): mixed {
 		if ( null === $this->scanned ) {

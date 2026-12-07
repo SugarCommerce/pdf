@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Pdf\Models\Templates;
 
 /**
- * Class VatLine
- *
  * A net amount, the rate applied to it, and the tax that produced.
  *
  * Required as soon as an invoice mixes rates — §14(1) UStG and Article
