@@ -6,9 +6,22 @@
  * Keeps the outlines, metrics, character map, names and licence fields;
  * drops what this library never reads: the shaping and kerning tables
  * (GSUB, GPOS, GDEF) and the glyph names in `post`. The outlines are not
- * touched, so the result draws exactly as the original does.
+ * touched, so the result draws exactly as the original does. Run it when a
+ * bundled font in `fonts/` is updated from upstream.
  *
- *   bin/trim-font NotoSans-Regular.ttf fonts/NotoSans-Regular.ttf
+ * Usage:
+ *   bin/trim-font <upstream.ttf> <bundled.ttf>
+ *
+ * Arguments:
+ *   upstream.ttf  The static TrueType file as published.
+ *   bundled.ttf   Where to write the trimmed font (overwritten).
+ *
+ * Environment:
+ *   None.
+ *
+ * Exit status:
+ *   0  the font was written
+ *   1  wrong arguments, or a glyph or its advance differs after trimming
  *
  * @package SugarCommerce\Pdf
  */
@@ -17,34 +30,90 @@ declare( strict_types=1 );
 
 require dirname( __DIR__ ) . '/vendor/autoload.php';
 
-use SugarCommerce\Pdf\TrueType;
+use SugarCommerce\Pdf\Fonts\TrueType;
 
-if ( 3 !== $argc ) {
-	fwrite( STDERR, "Usage: bin/trim-font <upstream.ttf> <bundled.ttf>\n" );
-	exit( 1 );
+/**
+ * The tables a bundled font keeps.
+ */
+const TRIM_FONT_KEEP = array( 'OS/2', 'cmap', 'cvt ', 'fpgm', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp', 'name', 'post', 'prep' );
+
+/**
+ * The characters read back from the trimmed font: Latin, Latin with
+ * accents, Polish, Greek, Cyrillic and the euro sign.
+ */
+const TRIM_FONT_CHECKED = array( 0x41, 0xE9, 0x0141, 0x03A9, 0x042F, 0x20AC );
+
+/**
+ * A font's bytes without the tables this library never reads.
+ *
+ * `post` becomes version 3: its header alone, with no glyph names.
+ *
+ * @since 1.0.0
+ *
+ * @param TrueType $font The upstream font.
+ *
+ * @return string The trimmed font file.
+ */
+function trim_font( TrueType $font ): string {
+	$post    = $font->table( 'post' );
+	$replace = '' === $post ? array() : array( 'post' => pack( 'N', 0x00030000 ) . substr( str_pad( $post, 32, "\0" ), 4, 28 ) );
+
+	return $font->without_tables( TRIM_FONT_KEEP, $replace );
 }
 
-$font = TrueType::file( $argv[1] );
-$post = $font->table( 'post' );
+/**
+ * The first character the trimmed font draws differently, if any.
+ *
+ * The result must be a font this library accepts, with the same glyph and
+ * the same advance for each character checked.
+ *
+ * @since 1.0.0
+ *
+ * @param TrueType $font    The upstream font.
+ * @param string   $trimmed The trimmed font file.
+ *
+ * @return int|null The code point that differs, or null when none does.
+ */
+function trim_font_difference( TrueType $font, string $trimmed ): ?int {
+	$check = new TrueType( $trimmed );
 
-// Version 3: the header alone, no glyph names.
-$replace = '' === $post ? array() : array( 'post' => pack( 'N', 0x00030000 ) . substr( str_pad( $post, 32, "\0" ), 4, 28 ) );
-
-$trimmed = $font->without_tables(
-	array( 'OS/2', 'cmap', 'cvt ', 'fpgm', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp', 'name', 'post', 'prep' ),
-	$replace
-);
-
-// Read back: the result must be a font this library accepts, with the
-// same glyphs for the same characters.
-$check = new TrueType( $trimmed );
-
-foreach ( array( 0x41, 0xE9, 0x0141, 0x03A9, 0x042F, 0x20AC ) as $code ) {
-	if ( $check->glyph( $code ) !== $font->glyph( $code ) || $check->advance( $check->glyph( $code ) ) !== $font->advance( $font->glyph( $code ) ) ) {
-		fwrite( STDERR, sprintf( "U+%04X differs after trimming.\n", $code ) );
-		exit( 1 );
+	foreach ( TRIM_FONT_CHECKED as $code ) {
+		if ( $check->glyph( $code ) !== $font->glyph( $code ) || $check->advance( $check->glyph( $code ) ) !== $font->advance( $font->glyph( $code ) ) ) {
+			return $code;
+		}
 	}
+
+	return null;
 }
 
-file_put_contents( $argv[2], $trimmed );
-printf( "%s: %d bytes -> %d bytes\n", basename( $argv[2] ), strlen( (string) file_get_contents( $argv[1] ) ), strlen( $trimmed ) );
+/**
+ * Trim one font and write it, saying how much smaller it got.
+ *
+ * @since 1.0.0
+ *
+ * @param list<string> $argv The command line.
+ *
+ * @return int The exit status.
+ */
+function trim_font_main( array $argv ): int {
+	if ( 3 !== count( $argv ) ) {
+		fwrite( STDERR, "Usage: bin/trim-font <upstream.ttf> <bundled.ttf>\n" );
+		return 1;
+	}
+
+	$font    = TrueType::file( $argv[1] );
+	$trimmed = trim_font( $font );
+	$differs = trim_font_difference( $font, $trimmed );
+
+	if ( null !== $differs ) {
+		fwrite( STDERR, sprintf( "U+%04X differs after trimming.\n", $differs ) );
+		return 1;
+	}
+
+	file_put_contents( $argv[2], $trimmed );
+	printf( "%s: %d bytes -> %d bytes\n", basename( $argv[2] ), strlen( (string) file_get_contents( $argv[1] ) ), strlen( $trimmed ) );
+
+	return 0;
+}
+
+exit( trim_font_main( $argv ) );

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Fetch the validators the conformance tests put this library's output
-# through, into .validator/ (gitignored):
+# through, into .validator/ (gitignored).
 #
 #   pdf  veraPDF 1.30.4, the reference PDF/A validator (Java). Needs java.
 #   xml  The UN/CEFACT CII D16B schema (from the EN 16931 reference
@@ -11,24 +11,41 @@
 #        xmllint.
 #
 # Every artefact is pinned and published; none is committed, and nothing
-# is uploaded anywhere — the invoices stay on this machine.
+# is uploaded anywhere -- the invoices stay on this machine. A part already
+# fetched is left alone. Without them the conformance tests skip on a
+# workbench and fail in CI.
 #
-#   bin/validators          # both
-#   bin/validators xml      # one
+# Usage:
+#   bin/validators [pdf] [xml]
+#
+# Arguments:
+#   pdf      fetch and install veraPDF
+#   xml      fetch the schema, the Schematron and Saxon
+#            (both when neither is named)
+#
+# Environment:
+#   None.
+#
+# Exit status:
+#   0  everything asked for is in place
+#   1  a download, an unzip or an install failed
+#   2  an unknown part was named
 #
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cache="$root/.validator"
-parts=("${@:-pdf xml}")
-mkdir -p "$cache"
+readonly root
+readonly cache="$root/.validator"
 
+# Print a line of progress.
 say() { printf '%s\n' "$*"; }
 
+# Download a URL ($1) to a file ($2), failing on an HTTP error.
 fetch() {
 	curl -fsSL --retry 3 -o "$2" "$1"
 }
 
+# Install veraPDF into .validator/verapdf, unless it is there already.
 verapdf() {
 	if [ -x "$cache/verapdf/verapdf" ]; then
 		say 'veraPDF: already installed.'
@@ -62,6 +79,8 @@ verapdf() {
 	"$cache/verapdf/verapdf" --version | head -1
 }
 
+# Fetch the CII schema, the Factur-X Schematron, the ISO Schematron
+# compiler and Saxon, each unless it is there already.
 schematron() {
 	local en16931=validation-1.3.17
 	local mustang=0abe7bba61f0d248d0c96cedf03f975837a7e252
@@ -107,10 +126,24 @@ schematron() {
 	fi
 }
 
-for part in ${parts[*]}; do
-	case "$part" in
-		pdf) verapdf ;;
-		xml) schematron ;;
-		*) say "Unknown part: $part (pdf or xml)" >&2; exit 2 ;;
-	esac
-done
+# Fetch each part named, or both.
+main() {
+	local parts=("$@")
+	local part
+
+	if [ "${#parts[@]}" -eq 0 ]; then
+		parts=(pdf xml)
+	fi
+
+	mkdir -p "$cache"
+
+	for part in "${parts[@]}"; do
+		case "$part" in
+			pdf) verapdf ;;
+			xml) schematron ;;
+			*) say "Unknown part: $part (pdf or xml)" >&2; exit 2 ;;
+		esac
+	done
+}
+
+main "$@"

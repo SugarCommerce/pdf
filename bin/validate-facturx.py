@@ -9,12 +9,21 @@ Two stages, which is what any conformance check does:
      Basic WL are not EN 16931 profiles, so each is marked against its own.
 
 Fetch the artefacts with bin/validators xml, then run this with the Python
-it installs:
+it installs. The conformance tests run it on every e-invoice they make.
+Ported from the owner's swift-invoice-pdf (Scripts/facturx-validate.py).
 
-    .validator/venv/bin/python bin/validate-facturx.py some.xml ...
+Usage:
+    .validator/venv/bin/python bin/validate-facturx.py <file.xml>...
 
-Exits 0 when every file passes both, 1 otherwise. Ported from the owner's
-swift-invoice-pdf (Scripts/facturx-validate.py).
+Arguments:
+    file.xml    A Factur-X (CII) document; any number of them.
+
+Environment:
+    None. Needs xmllint on the PATH.
+
+Exit status:
+    0  every file passes both stages
+    1  any file fails either, or declares a profile this does not know
 """
 
 import subprocess
@@ -54,12 +63,18 @@ def compiled(proc, sch: Path):
 
 
 def profile_of(xml: Path) -> str:
+    """The profile a document declares in its guideline parameter, or ''."""
     ram = "{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}"
     node = ET.parse(xml).getroot().find(f".//{ram}GuidelineSpecifiedDocumentContextParameter/{ram}ID")
     return "" if node is None or node.text is None else node.text.strip()
 
 
 def validate(proc, xml: Path) -> int:
+    """Check one document against the schema and its profile's rules.
+
+    Prints PASS with the number of rules that fired, or a FAIL line for
+    each problem, and returns how many problems it found.
+    """
     profile = profile_of(xml)
     if profile not in PROFILES:
         print(f"FAIL {xml.name}: unknown profile {profile!r}")
@@ -90,9 +105,14 @@ def validate(proc, xml: Path) -> int:
     return problems
 
 
-if __name__ == "__main__":
+def main(paths: list[str]) -> int:
+    """Validate every file named and return the exit status."""
     total = 0
     with PySaxonProcessor(license=False) as proc:
-        for path in sys.argv[1:]:
+        for path in paths:
             total += validate(proc, Path(path))
-    sys.exit(1 if total else 0)
+    return 1 if total else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
