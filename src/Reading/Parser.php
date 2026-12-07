@@ -12,6 +12,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Pdf\Reading;
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- An exception's message is for a log or the code that catches it, never printed as HTML.
+
 /**
  * The object syntax of ISO 32000 §7.3: names, numbers, strings,
  * arrays, dictionaries and references, from a run of bytes. A string is

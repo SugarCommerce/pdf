@@ -12,6 +12,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Pdf\Fonts;
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- An exception's message is for a log or the code that catches it, never printed as HTML.
+
 use SugarCommerce\Pdf\Support\LocalFile;
 use SugarCommerce\Pdf\Traits\TrueType\{Bytes, CharacterMap, Reading, Subsetting};
 

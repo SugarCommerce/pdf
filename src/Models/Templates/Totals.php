@@ -12,6 +12,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Pdf\Models\Templates;
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- An exception's message is for a log or the code that catches it, never printed as HTML.
+
 use SugarCommerce\Money\{Currencies, Money};
 use SugarCommerce\Pdf\Templates\Language;
 use SugarCommerce\Pdf\Templates\Translator;

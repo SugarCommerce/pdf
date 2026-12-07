@@ -12,6 +12,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Pdf\Reading;
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- An exception's message is for a log or the code that catches it, never printed as HTML.
+
 /**
  * A value as PDF syntax: what was read comes out as it went in, so a
  * page written back with one entry changed differs from the original in

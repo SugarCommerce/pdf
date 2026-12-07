@@ -12,6 +12,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Pdf\Models\Templates;
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- An exception's message is for a log or the code that catches it, never printed as HTML.
+
 /**
  * A line of a {@see Totals}: a price in minor units, how many, and — when
  * an invoice mixes rates — the rate this line is taxed at.
