@@ -809,7 +809,7 @@ For those, use a full library. This one is for documents you generate.
 
 * PHP 8.3 or later, with `iconv`, `mbstring` and `zlib` (`intl`, when present, composes accents before printing, takes them off letters Windows-1252 lacks when there is no fallback font, and serves `Totals`' `locale`)
 * `sugarcommerce/money`, `sugarcommerce/qr` and `sugarcommerce/text`
-* WordPress 7.1 or later — optional: without it the language is English and downloads skip `nocache_headers()`
+* WordPress 7.2 or later — optional: without it the language is English and downloads skip `nocache_headers()`
 
 ## License
 
