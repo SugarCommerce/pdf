@@ -286,6 +286,7 @@ final class Corpus {
 			'junk after the end'              => self::plain( 2, array( 'junk' => str_repeat( "\0", 300 ) ) ),
 			'startxref a few bytes out'       => (string) preg_replace_callback( '/startxref\n(\d+)/', static fn( array $found ): string => "startxref\n" . ( (int) $found[1] - 6 ), self::plain( 2 ) ),
 			'deep page tree'                  => self::deep(),
+			'many object streams'             => self::spread( 24 ),
 		);
 	}
 
@@ -322,6 +323,54 @@ final class Corpus {
 		}
 
 		return self::build( $objects, $options );
+	}
+
+	/**
+	 * A book of so many pages with an object stream to each, numbered from 1
+	 * as qpdf numbers them: more of them than are kept open at once. Each
+	 * holds a page and the fonts that page is set in.
+	 *
+	 * @param int $count Pages.
+	 *
+	 * @return string
+	 */
+	public static function spread( int $count ): string {
+		$objects = array();
+		$inside  = array();
+		$where   = array();
+		$kids    = array();
+		$next    = $count + 1;
+		$tree    = $next++;
+		$root    = $next++;
+		$font    = $next++;
+
+		for ( $page = 1; $page <= $count; $page++ ) {
+			$number = $next++;
+			$fonts  = $next++;
+			$drawn  = $next++;
+			$kids[] = "{$number} 0 R";
+			$body   = "<< /Type /Page /Parent {$tree} 0 R /MediaBox [0 0 595 842] /Resources << /Font {$fonts} 0 R >> /Contents {$drawn} 0 R >> ";
+			$head   = "{$number} 0 {$fonts} " . strlen( $body ) . ' ';
+
+			$inside[ $number ] = array( $page, 0 );
+			$inside[ $fonts ]  = array( $page, 1 );
+			$objects[ $page ]  = self::stream( $head . $body . "<< /F1 {$font} 0 R >>", '/Type /ObjStm /N 2 /First ' . strlen( $head ), true );
+			$objects[ $drawn ] = self::stream( self::drawing( $page ) );
+		}
+
+		$objects[ $tree ] = '<< /Type /Pages /Kids [' . implode( ' ', $kids ) . '] /Count ' . $count . ' >>';
+		$objects[ $root ] = "<< /Type /Catalog /Pages {$tree} 0 R >>";
+		$objects[ $font ] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+		$out              = "%PDF-1.5\n%\xE2\xE3\xCF\xD3\n";
+
+		ksort( $objects );
+
+		foreach ( $objects as $number => $body ) {
+			$where[ $number ] = strlen( $out );
+			$out             .= "{$number} 0 obj\n{$body}\nendobj\n";
+		}
+
+		return $out . self::xref_stream( $next, $where + array( $next => strlen( $out ) ), $inside, $next + 1, "/Root {$root} 0 R" );
 	}
 
 	/**

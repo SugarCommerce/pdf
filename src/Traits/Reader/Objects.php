@@ -341,8 +341,10 @@ trait Objects {
 		}
 
 		// A few kept open: a page tree's objects are usually in one or two.
+		// The oldest is closed by its number; array_shift() would number the
+		// rest again, and one stream would be read as another.
 		if ( count( $this->object_streams ) >= 16 ) {
-			array_shift( $this->object_streams );
+			unset( $this->object_streams[ array_key_first( $this->object_streams ) ] );
 		}
 
 		$this->object_streams[ $container ] = array(

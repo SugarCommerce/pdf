@@ -180,6 +180,25 @@ final class ReadingTest extends TestCase {
 	}
 
 	/**
+	 * Only so many object streams are kept open. One closed is opened again
+	 * when it is next asked for, never mistaken for another: every page's
+	 * fonts are there after every page has been read.
+	 */
+	public function test_every_object_is_found_however_many_streams_they_are_in(): void {
+		$reader = new Reader( $this->file( Corpus::spread( 24 ) ) );
+		$pages  = $reader->pages();
+
+		$this->assertCount( 24, $pages );
+
+		foreach ( $pages as $index => $entry ) {
+			$fonts = $reader->resolve( $entry['inherited']['Resources']->get( 'Font' ) );
+
+			$this->assertInstanceOf( Dictionary::class, $fonts, 'Page ' . ( $index + 1 ) . ' has lost its fonts.' );
+			$this->assertTrue( $fonts->has( 'F1' ) );
+		}
+	}
+
+	/**
 	 * A hybrid written as Word writes one -- its packed objects listed in
 	 * the table as free -- is read through its stream.
 	 */
