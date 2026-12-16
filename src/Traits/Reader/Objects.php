@@ -49,6 +49,13 @@ trait Objects {
 	private array $object_streams = array();
 
 	/**
+	 * Object streams being opened, by number.
+	 *
+	 * @var array<int, true>
+	 */
+	private array $opening = array();
+
+	/**
 	 * Every `n g obj` found by reading the whole file, by number; null
 	 * until a bad offset made it necessary.
 	 *
@@ -288,7 +295,19 @@ trait Objects {
 				throw new Unreadable( Unreadable::DAMAGED, 'Object ' . $number . ' is said to be in object ' . $container . ', which is not an object stream.' );
 			}
 
-			$this->open_object_stream( $container, $stream );
+			// What says how long it is, or how it is packed, may not be packed
+			// inside it: that would be asked for by opening it, for ever.
+			if ( isset( $this->opening[ $container ] ) ) {
+				throw new Unreadable( Unreadable::DAMAGED, 'Object stream ' . $container . ' cannot be opened without an object that is inside it.' );
+			}
+
+			$this->opening[ $container ] = true;
+
+			try {
+				$this->open_object_stream( $container, $stream );
+			} finally {
+				unset( $this->opening[ $container ] );
+			}
 		}
 
 		$opened = $this->object_streams[ $container ];

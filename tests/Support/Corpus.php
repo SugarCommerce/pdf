@@ -374,6 +374,25 @@ final class Corpus {
 	}
 
 	/**
+	 * One page whose own object, 5, is the first in an object stream, 4.
+	 *
+	 * @param string $stream The object stream.
+	 *
+	 * @return string
+	 */
+	public static function packed( string $stream ): string {
+		$out   = "%PDF-1.5\n";
+		$where = array();
+
+		foreach ( array( 1 => '<< /Type /Catalog /Pages 2 0 R >>', 2 => '<< /Type /Pages /Kids [5 0 R] /Count 1 >>', 4 => $stream ) as $number => $body ) {
+			$where[ $number ] = strlen( $out );
+			$out             .= "{$number} 0 obj\n{$body}\nendobj\n";
+		}
+
+		return $out . self::xref_stream( 6, $where + array( 6 => strlen( $out ) ), array( 5 => array( 4, 0 ) ), 7, '/Root 1 0 R' );
+	}
+
+	/**
 	 * Three pages, then an update that changes page 1's drawing and adds a
 	 * fourth page, then one that removes page 2.
 	 *

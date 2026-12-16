@@ -199,6 +199,53 @@ final class ReadingTest extends TestCase {
 	}
 
 	/**
+	 * Small files built to take all the memory there is, each with why it is
+	 * refused.
+	 *
+	 * @return array<string, array{string, string}>
+	 */
+	public static function hostile(): array {
+		return array(
+			'a stream whose length is inside it' => array( Corpus::packed( "<< /Type /ObjStm /N 1 /First 4 /Length 5 0 R >>\nstream\n5 0 40\nendstream" ), Unreadable::DAMAGED ),
+		);
+	}
+
+	/**
+	 * Read in a process of its own, with the memory a site has: running out
+	 * of it cannot be caught, and a download would be a blank page.
+	 */
+	#[DataProvider( 'hostile' )]
+	public function test_a_small_file_cannot_take_all_the_memory( string $pdf, string $reason ): void {
+		$code = <<<'PHP'
+			require $argv[1];
+
+			try {
+				( new SugarCommerce\Pdf\Reading\Reader( $argv[2] ) )->pages();
+				echo 'read';
+			} catch ( SugarCommerce\Pdf\Reading\Unreadable $refused ) {
+				echo $refused->reason;
+			}
+			PHP;
+
+		$process = proc_open(
+			array( PHP_BINARY, '-d', 'memory_limit=256M', '-d', 'display_errors=stderr', '-d', 'log_errors=0', '-r', $code, '--', __DIR__ . '/../bootstrap.php', $this->file( $pdf ) ),
+			array(
+				1 => array( 'pipe', 'w' ),
+				2 => array( 'pipe', 'w' ),
+			),
+			$pipes
+		);
+
+		$this->assertIsResource( $process );
+
+		$said = (string) stream_get_contents( $pipes[1] );
+		$died = (string) stream_get_contents( $pipes[2] );
+		proc_close( $process );
+
+		$this->assertSame( $reason, $said, substr( $died, 0, 300 ) );
+	}
+
+	/**
 	 * A hybrid written as Word writes one -- its packed objects listed in
 	 * the table as free -- is read through its stream.
 	 */
