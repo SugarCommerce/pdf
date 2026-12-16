@@ -132,6 +132,24 @@ final class ReadingTest extends TestCase {
 		$this->assertSame( implode( '', $rows ), Filters::decode( (string) gzcompress( $encoded ), new Name( 'FlateDecode' ), $params, 1000 ) );
 	}
 
+	/**
+	 * A row is as long as the file says it is, and no longer than its data:
+	 * four bytes said to be one row of 8 MB are not made 8 MB.
+	 */
+	public function test_a_predictor_row_is_no_longer_than_its_data(): void {
+		$params = new Dictionary(
+			array(
+				'Predictor' => new Token( '12' ),
+				'Columns'   => new Token( '1048576' ),
+				'Colors'    => new Token( '8' ),
+			)
+		);
+		$read   = Filters::decode( (string) gzcompress( "\0\1\2\3" ), new Name( 'FlateDecode' ), $params, Reader::MAX_STREAM );
+
+		$this->assertSame( 4, strlen( $read ) );
+		$this->assertStringStartsWith( "\1\2\3", $read );
+	}
+
 	public function test_a_stream_that_inflates_past_the_limit_is_stopped(): void {
 		$this->expectExceptionObject( new Unreadable( Unreadable::TOO_LARGE, '' ) );
 
@@ -207,6 +225,8 @@ final class ReadingTest extends TestCase {
 	public static function hostile(): array {
 		return array(
 			'a stream whose length is inside it' => array( Corpus::packed( "<< /Type /ObjStm /N 1 /First 4 /Length 5 0 R >>\nstream\n5 0 40\nendstream" ), Unreadable::DAMAGED ),
+			'an array of eight million numbers'   => array( Corpus::packed( Corpus::stream( '5 0 [' . str_repeat( '0 ', 8000000 ) . ']', '/Type /ObjStm /N 1 /First 4', true ) ), Unreadable::TOO_LARGE ),
+			'fifteen streams of twenty megabytes' => array( Corpus::swollen( 15, 20000000 ), 'read' ),
 		);
 	}
 

@@ -654,7 +654,7 @@ AES — an update in the clear would not be read); a file with no PDF header,
 no `startxref`, or a cross-reference section that is not there; a page tree
 that loops or has no pages; a cross-reference or object stream encoded with
 anything but Flate or ASCIIHex, or inflating past 64 MB; more than 100,000
-pages; and the deadline passing. `Stamper::check( $path )` asks the same
+pages, or half a million values in one object; and the deadline passing. `Stamper::check( $path )` asks the same
 questions without writing anything.
 
 ## The first pages of an existing PDF

@@ -177,6 +177,8 @@ final class Filters {
 	 * @since 1.0.0
 	 */
 	private static function png( string $data, int $row, int $pixel ): string {
+		// No row is longer than all there is, whatever the file says.
+		$row      = min( $row, strlen( $data ) );
 		$out      = '';
 		$previous = str_repeat( "\0", $row );
 

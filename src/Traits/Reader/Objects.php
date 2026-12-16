@@ -336,6 +336,8 @@ trait Objects {
 	 * @since 1.0.0
 	 */
 	private function open_object_stream( int $container, Stream $stream ): void {
+		$this->check_time();
+
 		$count = $stream->dictionary->integer( 'N' ) ?? -1;
 		$first = $stream->dictionary->integer( 'First' ) ?? -1;
 
@@ -360,10 +362,17 @@ trait Objects {
 		}
 
 		// A few kept open: a page tree's objects are usually in one or two.
-		// The oldest is closed by its number; array_shift() would number the
-		// rest again, and one stream would be read as another.
-		if ( count( $this->object_streams ) >= 16 ) {
-			unset( $this->object_streams[ array_key_first( $this->object_streams ) ] );
+		// No more of them together than one may be, or sixteen that inflate
+		// from nothing would be a gigabyte. The oldest is closed by its
+		// number; array_shift() would number the rest again, and one stream
+		// would be read as another.
+		$held = strlen( $data ) + array_sum( array_map( static fn( array $opened ): int => strlen( $opened['data'] ), $this->object_streams ) );
+
+		while ( array() !== $this->object_streams && ( count( $this->object_streams ) >= 16 || $held > self::MAX_STREAM ) ) {
+			$oldest = array_key_first( $this->object_streams );
+			$held  -= strlen( $this->object_streams[ $oldest ]['data'] );
+
+			unset( $this->object_streams[ $oldest ] );
 		}
 
 		$this->object_streams[ $container ] = array(

@@ -40,6 +40,15 @@ final class Parser {
 	public const int MAX_DEPTH = 100;
 
 	/**
+	 * How many values one object may hold. A page tree of a hundred thousand
+	 * pages in one list has that many; thirty million zeroes compress to
+	 * nothing and read to gigabytes.
+	 *
+	 * @since 1.7.0
+	 */
+	public const int MAX_VALUES = 500000;
+
+	/**
 	 * The six white-space bytes (§7.2.3).
 	 *
 	 * @since 1.6.0
@@ -68,6 +77,13 @@ final class Parser {
 	 * @var int
 	 */
 	private int $length;
+
+	/**
+	 * How many values have been read.
+	 *
+	 * @var int
+	 */
+	private int $values = 0;
 
 	/**
 	 * Start reading.
@@ -166,6 +182,10 @@ final class Parser {
 	public function value( int $depth = 0 ): mixed {
 		if ( $depth > self::MAX_DEPTH ) {
 			throw new Unreadable( Unreadable::DAMAGED, 'Arrays or dictionaries nest deeper than ' . self::MAX_DEPTH . '.' );
+		}
+
+		if ( ++$this->values > self::MAX_VALUES ) {
+			throw new Unreadable( Unreadable::TOO_LARGE, 'An object holds more than ' . self::MAX_VALUES . ' values.' );
 		}
 
 		$this->skip_space();

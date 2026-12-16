@@ -393,6 +393,38 @@ final class Corpus {
 	}
 
 	/**
+	 * Pages in an object stream each, most of it white space.
+	 *
+	 * @param int $count Pages.
+	 * @param int $size  How many bytes each stream inflates to.
+	 *
+	 * @return string
+	 */
+	public static function swollen( int $count, int $size ): string {
+		$out    = "%PDF-1.5\n";
+		$where  = array();
+		$inside = array();
+		$kids   = array();
+
+		for ( $page = 1; $page <= $count; $page++ ) {
+			$number            = $count + $page;
+			$kids[]            = "{$number} 0 R";
+			$inside[ $number ] = array( $page, 0 );
+			$where[ $page ]    = strlen( $out );
+			$out              .= "{$page} 0 obj\n" . self::stream( str_pad( "{$number} 0 << /Type /Page /MediaBox [0 0 9 9] >>", $size ), '/Type /ObjStm /N 1 /First ' . strlen( "{$number} 0 " ), true ) . "\nendobj\n";
+		}
+
+		$next           = 2 * $count + 1;
+		$where[ $next ] = strlen( $out );
+		$out           .= "{$next} 0 obj\n<< /Type /Pages /Kids [" . implode( ' ', $kids ) . "] /Count {$count} >>\nendobj\n";
+		$root           = $next + 1;
+		$where[ $root ] = strlen( $out );
+		$out           .= "{$root} 0 obj\n<< /Type /Catalog /Pages {$next} 0 R >>\nendobj\n";
+
+		return $out . self::xref_stream( $root + 1, $where + array( $root + 1 => strlen( $out ) ), $inside, $root + 2, "/Root {$root} 0 R" );
+	}
+
+	/**
 	 * Three pages, then an update that changes page 1's drawing and adds a
 	 * fourth page, then one that removes page 2.
 	 *
