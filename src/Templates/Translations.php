@@ -110,14 +110,20 @@ final class Translations implements Translator {
 
 	/**
 	 * The built-in language this falls back to, which is the language the
-	 * document is in when the callback has no phrase of its own.
+	 * document is in when the callback has no phrase of its own. Through a
+	 * wrapped translator too, so a few phrases of a plugin's own laid over
+	 * the WordPress one keep the document in the site's language.
 	 *
 	 * @since 1.2.0
 	 *
-	 * @return Language|null Null when the fallback is not a Language.
+	 * @return Language|null Null when the fallback ends in no Language.
 	 */
 	public function language(): ?Language {
-		return $this->fallback instanceof Language ? $this->fallback : null;
+		return match ( true ) {
+			$this->fallback instanceof Language => $this->fallback,
+			$this->fallback instanceof self     => $this->fallback->language(),
+			default                             => null,
+		};
 	}
 
 	/**

@@ -73,6 +73,22 @@ final class WordPressTest extends TestCase {
 		$this->assertSame( Language::French->get( 'invoice' ), Translations::wordpress( 'my-plugin' )->translate( 'invoice', 'Invoice' ) );
 	}
 
+	/**
+	 * A plugin with a few phrases of its own wraps the WordPress
+	 * translator; the document must stay in the site's language, or its
+	 * VAT wording drops back to English.
+	 */
+	public function test_a_wrapping_translator_keeps_the_language_it_falls_back_to(): void {
+		$wrapped = new Translations(
+			static fn( string $key ): ?string => 'remittance' === $key ? 'PAYOUT STATEMENT' : null,
+			Translations::wordpress( 'my-plugin', Language::German )
+		);
+
+		$this->assertSame( Language::German, $wrapped->language() );
+		$this->assertSame( 'PAYOUT STATEMENT', $wrapped->translate( 'remittance', 'REMITTANCE ADVICE' ) );
+		$this->assertSame( Language::German->get( 'invoice' ), $wrapped->translate( 'invoice', 'Invoice' ) );
+	}
+
 	/* ─── Download headers ──────────────────────────────────────────── */
 
 	public function test_headers_describe_an_uncached_pdf_attachment(): void {
