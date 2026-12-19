@@ -4,7 +4,7 @@ Invoices, credit notes, quotes, receipts and statements as PDF files, written
 directly by PHP with nothing to install: no binary, no HTML engine. Three small
 SugarCommerce packages come with it: `sugarcommerce/money` does the arithmetic
 in whole pence and cents, `sugarcommerce/qr` makes the payment codes, and
-`sugarcommerce/text` reads a hex colour.
+`sugarcommerce/display` reads a hex colour.
 
 ## What it does
 
@@ -808,7 +808,7 @@ For those, use a full library. This one is for documents you generate.
 ## Requirements
 
 * PHP 8.3 or later, with `iconv`, `mbstring` and `zlib` (`intl`, when present, composes accents before printing, takes them off letters Windows-1252 lacks when there is no fallback font, and serves `Totals`' `locale`)
-* `sugarcommerce/money`, `sugarcommerce/qr` and `sugarcommerce/text`
+* `sugarcommerce/money`, `sugarcommerce/qr` and `sugarcommerce/display`
 * WordPress 7.2 or later — optional: without it the language is English and downloads skip `nocache_headers()`
 
 ## License

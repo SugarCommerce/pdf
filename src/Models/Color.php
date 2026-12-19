@@ -12,7 +12,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Pdf\Models;
 
-use SugarCommerce\Text\Display\Color as Hex;
+use SugarCommerce\Display\Color as Hex;
 
 /**
  * PDF works in 0-1 floats per channel; this takes the 0-255 values
@@ -43,7 +43,7 @@ final readonly class Color {
 	/**
 	 * Build from a hex string.
 	 *
-	 * Read by sugarcommerce/text's Display\Color, the one hex reader of the
+	 * Read by sugarcommerce/display's Color, the one hex reader of the
 	 * SugarCommerce packages.
 	 *
 	 * @since 1.0.0
