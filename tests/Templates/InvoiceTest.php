@@ -23,6 +23,8 @@ use SugarCommerce\Pdf\Models\Templates\VatLine;
 use SugarCommerce\Pdf\Models\Templates\VatTreatment;
 use SugarCommerce\Pdf\Templates\Invoice;
 use SugarCommerce\Pdf\Templates\Language;
+use SugarCommerce\Pdf\Templates\Receipt;
+use SugarCommerce\Pdf\Templates\Statement;
 use SugarCommerce\Pdf\Templates\Translations;
 use SugarCommerce\Pdf\Tests\Support\{Fixtures, Reader};
 
@@ -94,6 +96,71 @@ final class InvoiceTest extends TestCase {
 
 		$this->assertGreaterThan( 4, $seen );
 		$this->assertSame( array(), $invoice->compliance_warnings_verifying() );
+	}
+
+	/* ─── The masthead ─────────────────────────────────────────────── */
+
+	/**
+	 * A long business name beside a long title: the title was given 58%
+	 * of the width whatever the name took, so "FRESHLY SQUEEZED SAMPLES
+	 * LTD" ran into "SELF-BILLED INVOICE".
+	 *
+	 * @return array<string, array{0: callable(Branding): Document, 1: string}>
+	 */
+	public static function mastheads(): array {
+		$to = new Party( 'Klangwerk GmbH', array( 'Berlin' ) );
+
+		return array(
+			'self-billed invoice' => array(
+				static fn( Branding $branding ): Document => self::invoice( branding: $branding, kind: DocumentKind::SelfBilling )->render(),
+				'SELF-BILLED INVOICE',
+			),
+			'statement'           => array(
+				static fn( Branding $branding ): Document => ( new Statement( branding: $branding, account: $to, period: 'July 2026', rows: array(), closing: array() ) )->render(),
+				'STATEMENT',
+			),
+			'receipt'             => array(
+				static fn( Branding $branding ): Document => ( new Receipt( branding: $branding, number: 'RCT-1', to: $to, items: array( new LineItem( 'Item', '£1.00' ) ), total: '£1.00' ) )->render(),
+				'RECEIPT',
+			),
+		);
+	}
+
+	#[DataProvider( 'mastheads' )]
+	public function test_a_long_name_and_the_title_never_meet( callable $render, string $title ): void {
+		$name = 'Freshly Squeezed Samples Limited';
+
+		foreach ( array( new Branding( $name ), new Branding( $name, logo_path: 'M0,0 L70,0 L70,70 L0,70 Z', logo_box: 70 ) ) as $branding ) {
+			$runs  = Reader::runs( $render( $branding )->render( array( 'CreationDate' => 0 ) ) )[0];
+			$found = array();
+
+			foreach ( $runs as $run ) {
+				if ( in_array( $run['text'], array( strtoupper( $name ), $title ), true ) ) {
+					$found[ $run['text'] ] = $run;
+				}
+			}
+
+			$this->assertArrayHasKey( strtoupper( $name ), $found );
+			$this->assertArrayHasKey( $title, $found );
+
+			$mark  = $found[ strtoupper( $name ) ];
+			$label = $found[ $title ];
+
+			$this->assertLessThanOrEqual( $label['x'] - 12, $mark['x'] + $mark['width'], 'The name runs into the title.' );
+			$this->assertGreaterThanOrEqual( 8.0, $mark['size'] );
+		}
+	}
+
+	public function test_a_short_name_keeps_the_full_sizes(): void {
+		$runs  = Reader::runs( self::invoice( branding: new Branding( 'Northwind' ) )->render()->render( array( 'CreationDate' => 0 ) ) )[0];
+		$sizes = array();
+
+		foreach ( $runs as $run ) {
+			$sizes[ $run['text'] ] = $run['size'];
+		}
+
+		$this->assertSame( 15.0, (float) $sizes['NORTHWIND'] );
+		$this->assertSame( 26.0, (float) $sizes['INVOICE'] );
 	}
 
 	/* ─── Kinds ─────────────────────────────────────────────────────── */

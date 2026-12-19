@@ -17,6 +17,7 @@ use SugarCommerce\Pdf\Image;
 use SugarCommerce\Pdf\Models\Align;
 use SugarCommerce\Pdf\Models\Color;
 use SugarCommerce\Pdf\Models\Fit;
+use SugarCommerce\Pdf\Models\Font;
 use SugarCommerce\Pdf\Models\FontFamily;
 use SugarCommerce\Pdf\Templates\Translator;
 
@@ -111,6 +112,37 @@ final readonly class Branding {
 		$pdf->svg_path( $this->logo_path, $x, $top - $size, $size / $this->logo_box, $color, $this->logo_box );
 
 		return $size;
+	}
+
+	/**
+	 * The sizes the wordmark and a title fit at on one band: the name
+	 * from the left (after any logo), the title against the right edge.
+	 *
+	 * The title first steps down to its share of the width, as a long
+	 * title ("ORDER CONFIRMATION") always did. When the name and title
+	 * still meet, both shrink by the same factor, so the title stays the
+	 * larger and the gap between them holds.
+	 *
+	 * @since 1.7.0
+	 *
+	 * @param Document $pdf        Target.
+	 * @param float    $x          Where the wordmark starts.
+	 * @param string   $title      The title, as drawn.
+	 * @param float    $name_size  The wordmark's size when there is room.
+	 * @param float    $title_size The title's size when there is room.
+	 * @param float    $share      The most of the content width the title takes.
+	 *
+	 * @return array{0: float, 1: float} The wordmark's size, then the title's.
+	 */
+	public function masthead_sizes( Document $pdf, float $x, string $title, float $name_size, float $title_size, float $share = 1.0 ): array {
+		$gap   = 16.0;
+		$room  = max( 1.0, $pdf->right() - $x - $gap );
+		$name  = $pdf->width( strtoupper( $this->name ), $name_size, Font::HelveticaBold );
+		$wide  = max( 1.0, $pdf->width( $title, $title_size, Font::HelveticaBold ) );
+		$title = min( 1.0, $pdf->content_width() * $share / $wide );
+		$both  = min( 1.0, $room / max( 1.0, $name + $wide * $title ) );
+
+		return array( $name_size * $both, $title_size * $title * $both );
 	}
 
 	/**

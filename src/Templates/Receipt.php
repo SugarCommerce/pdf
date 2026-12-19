@@ -99,8 +99,12 @@ final readonly class Receipt {
 		$mark = $brand->logo( $pdf, $pdf->left(), $top, 26, $brand->ink() );
 		$x    = $pdf->left() + ( $mark > 0 ? $mark + 10 : 0 );
 
-		$pdf->text_at( strtoupper( $brand->name ), $x, $top - 12, 12, Font::HelveticaBold, $brand->ink() );
-		$pdf->text_at( $this->translator->translate( 'receipt', 'RECEIPT' ), $pdf->left(), $top - 12, 15, Font::HelveticaBold, $brand->ink(), Align::Right, $pdf->content_width() );
+		$title = $this->translator->translate( 'receipt', 'RECEIPT' );
+
+		[ $name_size, $title_size ] = $brand->masthead_sizes( $pdf, $x, $title, 12.0, 15.0 );
+
+		$pdf->text_at( strtoupper( $brand->name ), $x, $top - 12, $name_size, Font::HelveticaBold, $brand->ink() );
+		$pdf->text_at( $title, $pdf->left(), $top - 12, $title_size, Font::HelveticaBold, $brand->ink(), Align::Right, $pdf->content_width() );
 		$pdf->text_at( $this->number, $pdf->left(), $top - 25, 8.5, Font::Helvetica, $brand->muted(), Align::Right, $pdf->content_width() );
 
 		// Who was paid: a receipt is a record, and a record that does not

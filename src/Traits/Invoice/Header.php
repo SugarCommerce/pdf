@@ -43,20 +43,20 @@ trait Header {
 		$mark = $brand->logo( $pdf, $x, $top, 34, $brand->accent_color() );
 		$x   += $mark > 0 ? $mark + 12 : 0;
 
-		$pdf->text_at( strtoupper( $brand->name ), $x, $top - 14, 15, Font::HelveticaBold, $brand->accent_color() );
-
-		if ( '' !== $brand->tagline ) {
-			$pdf->text_at( $brand->tagline, $x, $top - 27, 8, Font::Helvetica, $brand->muted() );
-		}
-
 		// Title, reference and status stack down the right edge. Each
 		// needs its own band — overlaying them puts the stamp across the
 		// reference number, which is the one thing on an invoice a
 		// customer has to quote back. A long title ("ORDER CONFIRMATION")
-		// steps down in size rather than running into the wordmark.
+		// or a long name steps down in size rather than the two meeting.
 		$title = $this->kind->title( $this->translator );
-		$room  = $pdf->content_width() * 0.58;
-		$size  = min( 26.0, 26.0 * $room / max( 1.0, $pdf->width( $title, 26, Font::HelveticaBold ) ) );
+
+		[ $name_size, $size ] = $brand->masthead_sizes( $pdf, $x, $title, 15.0, 26.0, 0.58 );
+
+		$pdf->text_at( strtoupper( $brand->name ), $x, $top - 14, $name_size, Font::HelveticaBold, $brand->accent_color() );
+
+		if ( '' !== $brand->tagline ) {
+			$pdf->text_at( $brand->tagline, $x, $top - 27, 8, Font::Helvetica, $brand->muted() );
+		}
 
 		$pdf->text_at( $title, $pdf->left(), $top - 20, $size, Font::HelveticaBold, $brand->ink(), Align::Right, $pdf->content_width() );
 		$pdf->text_at( $this->number, $pdf->left(), $top - 36, 9.5, Font::Helvetica, $brand->muted(), Align::Right, $pdf->content_width() );

@@ -205,13 +205,17 @@ final readonly class Statement {
 		$mark = $brand->logo( $pdf, $x, $top, 30, $brand->ink() );
 		$x   += $mark > 0 ? $mark + 12 : 0;
 
-		$pdf->text_at( strtoupper( $brand->name ), $x, $top - 13, 13, Font::HelveticaBold, $brand->ink() );
+		$title = $this->translator->translate( 'statement', 'STATEMENT' );
+
+		[ $name_size, $title_size ] = $brand->masthead_sizes( $pdf, $x, $title, 13.0, 20.0 );
+
+		$pdf->text_at( strtoupper( $brand->name ), $x, $top - 13, $name_size, Font::HelveticaBold, $brand->ink() );
 
 		if ( '' !== $brand->tagline ) {
 			$pdf->text_at( $brand->tagline, $x, $top - 25, 7.5, Font::Helvetica, $brand->muted() );
 		}
 
-		$pdf->text_at( $this->translator->translate( 'statement', 'STATEMENT' ), $pdf->left(), $top - 18, 20, Font::HelveticaBold, $brand->ink(), Align::Right, $pdf->content_width() );
+		$pdf->text_at( $title, $pdf->left(), $top - 18, $title_size, Font::HelveticaBold, $brand->ink(), Align::Right, $pdf->content_width() );
 		$pdf->text_at( $this->period, $pdf->left(), $top - 32, 9, Font::Helvetica, $brand->muted(), Align::Right, $pdf->content_width() );
 
 		$rule_y = $top - 56;

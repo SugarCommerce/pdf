@@ -105,6 +105,10 @@ A `from` with no address of its own takes `Branding::$address`, so an address
 set once on the branding is on every document. `Receipt` and `Statement` take a
 `from:` too and print it under the wordmark.
 
+The wordmark and the document's title share the top line. When a long name and
+a long title would meet, both step down in size together, so the title stays the
+larger (`Branding::masthead_sizes()`).
+
 ## Figures from minor units
 
 Amounts on the page are strings, so the document shows what your order screen
