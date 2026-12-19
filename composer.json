@@ -1,6 +1,6 @@
 {
     "name": "sugarcommerce/pdf",
-    "description": "PDF invoices, receipts and statements with nothing to install: tables, logos, any European alphabet, pages that break where they should, EU VAT wording in eleven languages, and Factur-X e-invoices on PDF/A-3.",
+    "description": "PDF invoices and receipts from WordPress, with nothing to install.",
     "homepage": "https://github.com/SugarCommerce/pdf",
     "type": "library",
     "license": "GPL-2.0-or-later",
