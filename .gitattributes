@@ -64,8 +64,11 @@
 /vendor export-ignore
 
 # This package's own: bin/ holds scripts run while working on it, never on
-# a site.
+# a site. .validator/ holds the validators `composer validators` fetches: never
+# tracked, but a path repository mirrors the working folder, and they are over
+# 100 MB.
 /bin export-ignore
+/.validator export-ignore
 
 # Golden files are compared byte for byte: no line-ending conversion, and
 # the PDFs are not text to diff.
