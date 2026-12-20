@@ -21,6 +21,7 @@ use SugarCommerce\Pdf\Models\Templates\Totals;
 use SugarCommerce\Pdf\Models\Templates\VatTreatment;
 use SugarCommerce\Pdf\Output\Archival;
 use SugarCommerce\Pdf\Templates\Invoice;
+use SugarCommerce\Text\Strings;
 
 /**
  * The parties, lines, taxes, allowances, terms and delivery, each in
@@ -360,7 +361,7 @@ trait Pieces {
 	 * @return string
 	 */
 	private static function rate( string $rate ): string {
-		[ $whole, $fraction ] = array_pad( explode( '.', $rate, 2 ), 2, '' );
+		[ $whole, $fraction ] = Strings::split_once( $rate, '.' );
 
 		return $whole . '.' . str_pad( $fraction, 2, '0' );
 	}
