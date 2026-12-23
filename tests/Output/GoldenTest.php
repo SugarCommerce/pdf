@@ -111,16 +111,16 @@ final class GoldenTest extends TestCase {
 		);
 
 		$expected = match ( $name ) {
-			'logo'         => array( '1 image 180 60 rgb 3 8 image', '1 smask 180 60 gray 1 8 image' ),
-			'receipt-logo' => array( '1 image 120 80 rgb 3 8 jpeg' ),
-			default        => array(),
+			'logo', 'certificate' => array( '1 image 180 60 rgb 3 8 image', '1 smask 180 60 gray 1 8 image' ),
+			'receipt-logo'        => array( '1 image 120 80 rgb 3 8 jpeg' ),
+			default               => array(),
 		};
 
 		$this->assertSame( $expected, $rows );
 	}
 
 	public function test_a_fixture_logo_reaches_the_page_with_nothing_to_report(): void {
-		foreach ( array( 'logo', 'receipt-logo' ) as $name ) {
+		foreach ( array( 'logo', 'receipt-logo', 'certificate' ) as $name ) {
 			$this->assertSame( array(), Fixtures::document( Fixtures::all()[ $name ] )->image_warnings(), $name );
 		}
 	}

@@ -1,6 +1,6 @@
 # PDF
 
-Invoices, credit notes, quotes, receipts and statements as PDF files, written
+Invoices, credit notes, quotes, receipts, statements and certificates as PDF files, written
 directly by PHP with nothing to install: no binary, no HTML engine. Three small
 SugarCommerce packages come with it: `sugarcommerce/money` does the arithmetic
 in whole pence and cents, `sugarcommerce/qr` makes the payment codes, and
@@ -28,6 +28,7 @@ and sends the download; outside it, it still works.
 * Print reverse-charge, intra-community, export and small-business invoices with the wording the law asks for, in English and the customer's language
 * Ask an invoice what it is missing before you issue it — and ask the drawn page whether it actually got printed
 * Long descriptions, notes and payment terms wrap; tables run on over pages with their header; totals never split from their total
+* Give somebody a certificate for a course they finished, with their name the largest thing on it
 * Lay out your own document: paragraphs that break across pages, tables whose header repeats on every page, footers
 * Put your logo on every document as a PNG or JPEG — transparency kept, turned the right way up, embedded once however many pages it is on — or as an SVG path, sharp at any zoom and a few hundred bytes
 * Know when a picture did not make it: a damaged, oversized or unsupported file is refused with the reason, never left out unsaid
@@ -83,6 +84,29 @@ balance, over as many pages as it takes) take the same parts.
 Every label and value block also takes a list of pairs —
 `[ [ 'Discount', '-€1.00' ], [ 'Discount', '-€2.00' ] ]` — which is what a loop
 builds, and the only way to write the same label twice.
+
+## Certificates
+
+One landscape page that says somebody did something. Every word on it is
+yours, because what a certificate says is different for every use:
+
+```php
+use SugarCommerce\Pdf\Templates\Certificate;
+
+$certificate = new Certificate(
+	branding:  new Branding( 'Northwind Audio', logo_image: __DIR__ . '/logo.png' ), // the name, where there is no logo
+	heading:   'Certificate of completion',
+	name:      'Ada Lovelace',
+	statement: 'has completed',
+	title:     'Mixing from scratch',
+	details:   [ 'Date finished' => '18 November 2026', 'Given by' => 'Northwind Audio' ], // up to three, along the foot
+);
+
+Download::send( $certificate->render()->render( $certificate->metadata() ), 'Certificate' );
+```
+
+A long name or title gets smaller, then goes on to a second line. It is never
+cut short.
 
 ## The seller
 
@@ -708,11 +732,11 @@ composer test                  # PHPUnit, with smalot/pdfparser reading every pa
 UPDATE_GOLDEN=1 composer test  # after a deliberate change: rewrite the golden files, then read the diff
 ```
 
-`tests/golden/` holds fourteen documents — an invoice, a reverse charge with a
+`tests/golden/` holds fifteen documents — an invoice, a reverse charge with a
 SEPA code, a credit note, a proforma, a delivery note, mixed rates, a
 three-page invoice, a French intra-community supply, a receipt, a statement,
 an invoice in Cyrillic, Greek and Polish, one set in Noto Sans, an invoice
-with a transparent PNG logo and a receipt with a JPEG one — as PDFs
+with a transparent PNG logo, a receipt with a JPEG one and a certificate — as PDFs
 and as `pdftotext -layout` reads them. They double as a gallery. A PDF is
 compared with every stream inflated, so every object, operator and font byte
 counts but two zlib builds deflating alike does not. With poppler and qpdf
@@ -783,7 +807,7 @@ For those, use a full library. This one is for documents you generate.
   `Download.php`: drawing a document and sending it.
 * `src/Fonts/`, `src/Images/`, `src/Output/`, `src/Support/`: reading TrueType,
   JPEG, PNG and SVG, writing the file and its PDF/A-3 parts.
-* `src/Templates/`: the built-in invoice, receipt and statement, the Factur-X
+* `src/Templates/`: the built-in invoice, receipt, statement and certificate, the Factur-X
   writer and the wording (`Language`, `Translations`, `Translator`).
 * `src/Reading/` (with `src/Traits/Reader/`): reading an existing PDF — the
   object syntax, cross-reference sections, object streams and the page tree.

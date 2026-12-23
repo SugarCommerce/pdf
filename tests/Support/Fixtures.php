@@ -27,6 +27,7 @@ use SugarCommerce\Pdf\Models\Templates\Totals;
 use SugarCommerce\Pdf\Models\Templates\TotalsLine;
 use SugarCommerce\Pdf\Models\Templates\VatLine;
 use SugarCommerce\Pdf\Models\Templates\VatTreatment;
+use SugarCommerce\Pdf\Templates\Certificate;
 use SugarCommerce\Pdf\Templates\Invoice;
 use SugarCommerce\Pdf\Templates\Language;
 use SugarCommerce\Pdf\Templates\Receipt;
@@ -45,7 +46,7 @@ final class Fixtures {
 	/**
 	 * Every fixture, by name.
 	 *
-	 * @return array<string, Invoice|Receipt|Statement>
+	 * @return array<string, Invoice|Receipt|Statement|Certificate>
 	 */
 	public static function all(): array {
 		return array(
@@ -63,19 +64,20 @@ final class Fixtures {
 			'typeface'         => self::typeface(),
 			'logo'             => self::invoice( self::branding( Pictures::path( 'logo.png' ) ) ),
 			'receipt-logo'     => self::receipt( self::branding( Pictures::path( 'photo.jpg' ) ) ),
+			'certificate'      => self::certificate(),
 		);
 	}
 
 	/**
 	 * A fixture's bytes, the same on every run.
 	 *
-	 * @param Invoice|Receipt|Statement $template Fixture.
+	 * @param Invoice|Receipt|Statement|Certificate $template Fixture.
 	 * @param bool                      $archival As PDF/A-3b.
 	 *
 	 * @return string
 	 */
-	public static function bytes( Invoice|Receipt|Statement $template, bool $archival = false ): string {
-		$metadata = $template instanceof Invoice ? $template->metadata() : array();
+	public static function bytes( Invoice|Receipt|Statement|Certificate $template, bool $archival = false ): string {
+		$metadata = $template instanceof Invoice || $template instanceof Certificate ? $template->metadata() : array();
 
 		return $template->render( $archival )->render( $metadata + array( 'CreationDate' => self::CREATED ) );
 	}
@@ -83,11 +85,11 @@ final class Fixtures {
 	/**
 	 * The fixture rendered, for its drawn text.
 	 *
-	 * @param Invoice|Receipt|Statement $template Fixture.
+	 * @param Invoice|Receipt|Statement|Certificate $template Fixture.
 	 *
 	 * @return Document
 	 */
-	public static function document( Invoice|Receipt|Statement $template ): Document {
+	public static function document( Invoice|Receipt|Statement|Certificate $template ): Document {
 		return $template->render();
 	}
 
@@ -345,6 +347,28 @@ final class Fixtures {
 			vat_lines: array( new VatLine( '0%', $totals->format( $totals->net() ), $totals->format( 0 ) ) ),
 			supply_date: '18 novembre 2026',
 			translator: Language::French,
+		);
+	}
+
+	/**
+	 * A certificate with a logo.
+	 *
+	 * @param string $name  Whose.
+	 * @param string $title What of.
+	 *
+	 * @return Certificate
+	 */
+	public static function certificate( string $name = 'Ada Lovelace', string $title = 'Mixing from scratch' ): Certificate {
+		return new Certificate(
+			branding: self::branding( Pictures::path( 'logo.png' ) ),
+			heading: 'Certificate of completion',
+			name: $name,
+			statement: 'has completed',
+			title: $title,
+			details: array(
+				'Date finished' => '18 November 2026',
+				'Given by'      => 'Northwind Audio',
+			),
 		);
 	}
 
