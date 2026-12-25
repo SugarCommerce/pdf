@@ -49,12 +49,12 @@ enum LabelSheet: string {
 	/**
 	 * 10 to a Letter sheet, 4 × 2 in. The usual one for parcels.
 	 */
-	case Avery5163 = '5163';
+	case Avery5163 = 'avery-5163';
 
 	/**
 	 * 30 to a Letter sheet, 2 5/8 × 1 in.
 	 */
-	case Avery5160 = '5160';
+	case Avery5160 = 'avery-5160';
 
 	/**
 	 * Points in a millimetre, and in an inch.
