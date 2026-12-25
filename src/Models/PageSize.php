@@ -44,6 +44,30 @@ enum PageSize: string {
 	case Legal = 'Legal';
 
 	/**
+	 * A label printer's 4 × 6 in label, the size carriers use.
+	 */
+	case Label = 'Label';
+
+	/**
+	 * Where paper is Letter rather than A4, by ISO country code: North
+	 * America, and the countries that followed it.
+	 */
+	private const array LETTER = array( 'US', 'CA', 'MX', 'PH', 'CL', 'CO', 'CR', 'DO', 'GT', 'NI', 'PA', 'PR', 'SV', 'VE' );
+
+	/**
+	 * The paper an office printer is loaded with in a country.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $country ISO 3166-1 alpha-2 code.
+	 *
+	 * @return self Letter or A4.
+	 */
+	public static function for_country( string $country ): self {
+		return in_array( strtoupper( $country ), self::LETTER, true ) ? self::Letter : self::A4;
+	}
+
+	/**
 	 * Width and height in points, portrait.
 	 *
 	 * @since 1.0.0
@@ -56,6 +80,7 @@ enum PageSize: string {
 			self::A5     => array( 419.53, 595.28 ),
 			self::Letter => array( 612.0, 792.0 ),
 			self::Legal  => array( 612.0, 1008.0 ),
+			self::Label  => array( 288.0, 432.0 ),
 		};
 	}
 }

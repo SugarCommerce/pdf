@@ -15,21 +15,26 @@ namespace SugarCommerce\Pdf\Tests\Support;
 
 use SugarCommerce\Pdf\Document;
 use SugarCommerce\Pdf\Models\FontFamily;
+use SugarCommerce\Pdf\Models\Templates\AddressLabel;
 use SugarCommerce\Pdf\Models\Templates\Branding;
 use SugarCommerce\Pdf\Models\Templates\Discount;
 use SugarCommerce\Pdf\Models\Templates\DocumentKind;
 use SugarCommerce\Pdf\Models\Templates\FacturX;
 use SugarCommerce\Pdf\Models\Templates\FacturXProfile;
+use SugarCommerce\Pdf\Models\Templates\LabelSheet;
 use SugarCommerce\Pdf\Models\Templates\LineItem;
+use SugarCommerce\Pdf\Models\Templates\Parcel;
 use SugarCommerce\Pdf\Models\Templates\Party;
 use SugarCommerce\Pdf\Models\Templates\PaymentCode;
 use SugarCommerce\Pdf\Models\Templates\Totals;
 use SugarCommerce\Pdf\Models\Templates\TotalsLine;
 use SugarCommerce\Pdf\Models\Templates\VatLine;
 use SugarCommerce\Pdf\Models\Templates\VatTreatment;
+use SugarCommerce\Pdf\Templates\AddressLabels;
 use SugarCommerce\Pdf\Templates\Certificate;
 use SugarCommerce\Pdf\Templates\Invoice;
 use SugarCommerce\Pdf\Templates\Language;
+use SugarCommerce\Pdf\Templates\PackingSlips;
 use SugarCommerce\Pdf\Templates\Receipt;
 use SugarCommerce\Pdf\Templates\Statement;
 
@@ -65,18 +70,20 @@ final class Fixtures {
 			'logo'             => self::invoice( self::branding( Pictures::path( 'logo.png' ) ) ),
 			'receipt-logo'     => self::receipt( self::branding( Pictures::path( 'photo.jpg' ) ) ),
 			'certificate'      => self::certificate(),
+			'labels'           => self::labels(),
+			'packing-slips'    => self::packing_slips(),
 		);
 	}
 
 	/**
 	 * A fixture's bytes, the same on every run.
 	 *
-	 * @param Invoice|Receipt|Statement|Certificate $template Fixture.
+	 * @param Invoice|Receipt|Statement|Certificate|AddressLabels|PackingSlips $template Fixture.
 	 * @param bool                      $archival As PDF/A-3b.
 	 *
 	 * @return string
 	 */
-	public static function bytes( Invoice|Receipt|Statement|Certificate $template, bool $archival = false ): string {
+	public static function bytes( Invoice|Receipt|Statement|Certificate|AddressLabels|PackingSlips $template, bool $archival = false ): string {
 		$metadata = $template instanceof Invoice || $template instanceof Certificate ? $template->metadata() : array();
 
 		return $template->render( $archival )->render( $metadata + array( 'CreationDate' => self::CREATED ) );
@@ -85,11 +92,11 @@ final class Fixtures {
 	/**
 	 * The fixture rendered, for its drawn text.
 	 *
-	 * @param Invoice|Receipt|Statement|Certificate $template Fixture.
+	 * @param Invoice|Receipt|Statement|Certificate|AddressLabels|PackingSlips $template Fixture.
 	 *
 	 * @return Document
 	 */
-	public static function document( Invoice|Receipt|Statement|Certificate $template ): Document {
+	public static function document( Invoice|Receipt|Statement|Certificate|AddressLabels|PackingSlips $template ): Document {
 		return $template->render();
 	}
 
@@ -347,6 +354,53 @@ final class Fixtures {
 			vat_lines: array( new VatLine( '0%', $totals->format( $totals->net() ), $totals->format( 0 ) ) ),
 			supply_date: '18 novembre 2026',
 			translator: Language::French,
+		);
+	}
+
+	/**
+	 * Address labels: a short one, a long one, and one in another alphabet.
+	 *
+	 * @param LabelSheet $sheet What on.
+	 *
+	 * @return AddressLabels
+	 */
+	public static function labels( LabelSheet $sheet = LabelSheet::L7165 ): AddressLabels {
+		return new AddressLabels(
+			array(
+				new AddressLabel( array( 'Ada Lovelace', '4 Marine Parade', 'BRIGHTON', 'BN2 1TL' ), '#1042' ),
+				new AddressLabel( array( 'Maximiliana Alexandra Wolfeschlegelsteinhausen', 'c/o The Old Pottery Works and Gallery', 'Unit 14b, Upper Industrial Estate Road North', 'LLANFAIRPWLLGWYNGYLL', 'LL61 5UJ', 'UNITED KINGDOM' ), '#1043' ),
+				new AddressLabel( array( 'Ярослав Ковальчук', 'вул. Хрещатик 22', '01001 КИЇВ', 'UKRAINE' ), '#1044' ),
+			),
+			$sheet,
+			'From: Northwind Audio, 12 Example Street, Dublin 2, Ireland'
+		);
+	}
+
+	/**
+	 * Two parcels' packing slips.
+	 *
+	 * @param int $things How many different things are in the second.
+	 *
+	 * @return PackingSlips
+	 */
+	public static function packing_slips( int $things = 2 ): PackingSlips {
+		$items = array();
+
+		for ( $at = 1; $at <= $things; $at++ ) {
+			$items[] = array( 'Vinyl record ' . $at, $at );
+		}
+
+		return new PackingSlips(
+			self::branding( Pictures::path( 'logo.png' ) ),
+			array(
+				new Parcel( array( 'Ada Lovelace', '4 Marine Parade', 'BRIGHTON', 'BN2 1TL' ), array( array( 'Logo T-shirt, large', 2 ) ), array( 'Order' => '#1042' ) ),
+				new Parcel( array( 'Grace Hopper', '1 Sample Avenue', 'NEW YORK NY 10001' ), $items, array( 'Order' => '#1043' ) ),
+			),
+			'Packing slip',
+			'Ship to',
+			'Item',
+			'Quantity',
+			'Thank you for your order.'
 		);
 	}
 

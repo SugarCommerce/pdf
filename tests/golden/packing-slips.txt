@@ -1,0 +1,19 @@
+Packing slip
+Ship to Order
+Ada Lovelace #1042
+4 Marine Parade
+BRIGHTON
+BN2 1TL
+Item Quantity
+Logo T-shirt, large 2
+Thank you for your order.
+--- page ---
+Packing slip
+Ship to Order
+Grace Hopper #1043
+1 Sample Avenue
+NEW YORK NY 10001
+Item Quantity
+Vinyl record 1 1
+Vinyl record 2 2
+Thank you for your order.

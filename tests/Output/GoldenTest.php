@@ -112,6 +112,7 @@ final class GoldenTest extends TestCase {
 
 		$expected = match ( $name ) {
 			'logo', 'certificate' => array( '1 image 180 60 rgb 3 8 image', '1 smask 180 60 gray 1 8 image' ),
+			'packing-slips'       => array( '1 image 180 60 rgb 3 8 image', '1 smask 180 60 gray 1 8 image', '2 image 180 60 rgb 3 8 image', '2 smask 180 60 gray 1 8 image' ),
 			'receipt-logo'        => array( '1 image 120 80 rgb 3 8 jpeg' ),
 			default               => array(),
 		};
@@ -135,6 +136,7 @@ final class GoldenTest extends TestCase {
 			$expected = match ( $name ) {
 				'international' => array( 'NotoSans-Bold', 'NotoSans-Regular' ),
 				'typeface'      => array( 'NotoSans-Bold', 'NotoSans-Regular' ),
+				'labels'        => array( 'NotoSans-Bold', 'NotoSans-Regular' ),
 				default         => array(),
 			};
 

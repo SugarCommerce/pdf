@@ -29,6 +29,8 @@ and sends the download; outside it, it still works.
 * Ask an invoice what it is missing before you issue it — and ask the drawn page whether it actually got printed
 * Long descriptions, notes and payment terms wrap; tables run on over pages with their header; totals never split from their total
 * Give somebody a certificate for a course they finished, with their name the largest thing on it
+* Print address labels on the sheets shops sell, or one at a time from a label printer, with a long address made smaller rather than cut
+* Print packing slips, a parcel to a page, with no prices on them
 * Lay out your own document: paragraphs that break across pages, tables whose header repeats on every page, footers
 * Put your logo on every document as a PNG or JPEG — transparency kept, turned the right way up, embedded once however many pages it is on — or as an SVG path, sharp at any zoom and a few hundred bytes
 * Know when a picture did not make it: a damaged, oversized or unsupported file is refused with the reason, never left out unsaid
@@ -107,6 +109,56 @@ Download::send( $certificate->render()->render( $certificate->metadata() ), 'Cer
 
 A long name or title gets smaller, then goes on to a second line. It is never
 cut short.
+
+## Address labels and packing slips
+
+Addresses on a sheet of labels, or on 4 × 6 in labels one at a time:
+
+```php
+use SugarCommerce\Pdf\Models\Templates\{AddressLabel, LabelSheet};
+use SugarCommerce\Pdf\Templates\AddressLabels;
+
+$labels = new AddressLabels(
+	labels: [
+		new AddressLabel( [ 'Ada Lovelace', '4 Marine Parade', 'BRIGHTON', 'BN2 1TL' ], '#1042' ), // the order, small in a corner
+	],
+	sheet:  LabelSheet::L7165,                                      // 8 to an A4 sheet
+	from:   'From: Northwind Audio, 12 Example Street, Dublin 2',   // '' for none
+);
+
+Download::send( $labels->render()->render(), 'Labels' );
+```
+
+| `LabelSheet` | Labels |
+|---|---|
+| `Printer` | one 4 × 6 in label at a time |
+| `L7165`, `L7163`, `L7160` | 8, 14 or 21 to an A4 sheet |
+| `Avery5163`, `Avery5160` | 10 or 30 to a Letter sheet |
+
+An address is set as large as its label allows; a long one gets smaller, then
+wraps. Print at 100%: "fit to page" moves every label off its place. This is an
+address and nothing more -- postage and its barcode come from a carrier.
+
+What goes in each parcel, one to a page and never with a price:
+
+```php
+use SugarCommerce\Pdf\Models\PageSize;
+use SugarCommerce\Pdf\Models\Templates\{Branding, Parcel};
+use SugarCommerce\Pdf\Templates\PackingSlips;
+
+$slips = new PackingSlips(
+	branding: new Branding( 'Northwind Audio', address: [ '12 Example Street', 'Dublin 2' ] ),
+	parcels:  [
+		new Parcel( [ 'Ada Lovelace', '4 Marine Parade' ], [ [ 'Logo T-shirt, large', 2 ] ], [ 'Order' => '#1042' ] ),
+	],
+	title:    'Packing slip',
+	to:       'Ship to',
+	item:     'Item',
+	quantity: 'Quantity',
+	note:     'Thank you for your order.',
+	size:     PageSize::for_country( 'IE' ), // Letter in North America, A4 elsewhere
+);
+```
 
 ## The seller
 
@@ -732,7 +784,7 @@ composer test                  # PHPUnit, with smalot/pdfparser reading every pa
 UPDATE_GOLDEN=1 composer test  # after a deliberate change: rewrite the golden files, then read the diff
 ```
 
-`tests/golden/` holds fifteen documents — an invoice, a reverse charge with a
+`tests/golden/` holds seventeen documents — an invoice, a reverse charge with a
 SEPA code, a credit note, a proforma, a delivery note, mixed rates, a
 three-page invoice, a French intra-community supply, a receipt, a statement,
 an invoice in Cyrillic, Greek and Polish, one set in Noto Sans, an invoice
